@@ -123,10 +123,8 @@ export default function ReviewCard({ review, currentUserId }: Props) {
 
   const getAvatarUrl = () => {
     const candidateImg = author?.profileImage ?? author?.profilePicture ?? author?.avatar ?? author?.picture ?? author?.image ?? author?.photo ?? review?.authorPicture ?? review?.authorImage ?? null;
-    if (!candidateImg) return null;
-    return typeof candidateImg === "string" && (candidateImg.startsWith("http://") || candidateImg.startsWith("https://"))
-      ? candidateImg
-      : `${BASE_URL}${candidateImg.startsWith("/") ? "" : "/"}${candidateImg}`;
+    if (typeof candidateImg !== "string" || !candidateImg) return null;
+    return absoluteImageUrl(candidateImg);
   };
 
   const avatarUrl = getAvatarUrl();

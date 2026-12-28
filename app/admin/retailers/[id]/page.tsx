@@ -4,12 +4,10 @@ import React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useUser } from "@/app/admin/_hooks/useUsers";
 import { confirmAction } from "@/app/admin/_utils/confirm";
-import { deleteRetailer, uploadRetailerPicture } from "@/lib/api/admin";
+import { deleteRetailer, getRetailer, uploadRetailerPicture } from "@/lib/api/admin";
 import AdminShell from "@/app/admin/_components/AdminShell";
 import UserDetailCard from "@/app/admin/_components/UserDetailCard";
 import { Store, ArrowLeft } from "lucide-react";
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 export default function RetailerDetail() {
   const params = useParams();
@@ -31,16 +29,7 @@ export default function RetailerDetail() {
       let resolvedAuthId = authId;
 
       if (!resolvedAuthId) {
-        const res = await fetch(`${BASE_URL}/admin/users/${encodeURIComponent(id)}`, {
-          method: "GET",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-        });
-        if (!res.ok) {
-          const text = await res.text();
-          throw new Error(`Failed to fetch user: ${res.status} ${text}`);
-        }
-        const fetched = await res.json();
+        const fetched = await getRetailer(id);
         resolvedAuthId = fetched.authId ?? fetched.auth_id ?? fetched.auth?.id;
         if (!resolvedAuthId) throw new Error("authId not found on user");
       }
