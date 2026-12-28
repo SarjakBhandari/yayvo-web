@@ -176,6 +176,7 @@ export default function ConsumerRegisterForm() {
   });
 
   const [gender, setGender] = useState("Male");
+  const genderField = register("gender");
 
   useEffect(() => {
     if (errs) toast.error(errs);
@@ -233,10 +234,10 @@ export default function ConsumerRegisterForm() {
                   {errors.email && <span className="rf-err">{errors.email.message}</span>}
                 </div>
                 <div className="rf-field">
-                  <label className="rf-label">Phone</label>
+                  <label className="rf-label">Phone *</label>
                   <div className="rf-input-wrap">
                     <span className="rf-input-icon"><Phone size={14} /></span>
-                    <input className={`rf-input${errors.phoneNumber ? " error" : ""}`} type="tel" placeholder="+977 9800000000" {...register("phoneNumber")} />
+                    <input className={`rf-input${errors.phoneNumber ? " error" : ""}`} type="tel" placeholder="+977 9800000000" {...register("phoneNumber")} aria-invalid={Boolean(errors.phoneNumber)} />
                   </div>
                   {errors.phoneNumber && <span className="rf-err">{errors.phoneNumber.message}</span>}
                 </div>
@@ -271,10 +272,10 @@ export default function ConsumerRegisterForm() {
     <input
       type="radio"
       value={g}
-      {...register("gender")}
+      {...genderField}
       onChange={(e) => {
         setGender(e.target.value);
-        register("gender").onChange(e); // ← call RHF's onChange too
+        genderField.onChange(e);
       }}
     />
     <span className="rf-radio-dot"><span /></span>

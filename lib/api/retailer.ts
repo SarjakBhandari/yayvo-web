@@ -5,9 +5,7 @@ import { API } from "./endpoints";
 export async function uploadRetailerPicture(id: string, file: File) {
   const fd = new FormData();
   fd.append("profilePicture", file);
-  const { data } = await api.put(API.Retailer.RETAILER_LOGO.replace(":id", id), fd, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  const { data } = await api.put(API.Retailer.RETAILER_LOGO.replace(":id", id), fd);
   return data;
 }
 

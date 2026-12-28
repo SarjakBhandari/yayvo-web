@@ -149,15 +149,15 @@ export default function CollectionHubPage() {
         }
       `}</style>
 
-      <div className="hub-root">
+      <div className="hub-root mobile-role-shell">
         <div className="hub-blob hub-blob-1" />
         <div className="hub-blob hub-blob-2" />
 
-        <div className="hub-sidebar-col">
-          <div className="hub-sidebar-panel"><Sidebar /></div>
+        <div className="hub-sidebar-col mobile-role-sidebar-col">
+          <div className="hub-sidebar-panel mobile-role-sidebar-panel"><Sidebar /></div>
         </div>
 
-        <main className="hub-main">
+        <main className="hub-main mobile-role-main">
           <div className="hub-header">
             <div className="hub-eyebrow">Your Space</div>
             <h1 className="hub-heading">Collections</h1>

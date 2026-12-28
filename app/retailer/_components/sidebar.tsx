@@ -10,6 +10,7 @@ import { handleLogout } from "@/lib/actions/auth-actions";
 export default function Sidebar() {
   const router = useRouter();
   const path = usePathname() || "/retailer/";
+  const normalizedPath = path.replace(/\/+$/, "") || "/";
 
   async function onLogout() {
     try {
@@ -140,7 +141,10 @@ export default function Sidebar() {
         <div className="rsb-section-label">Menu</div>
         <nav className="rsb-nav" aria-label="Retailer navigation">
           {items.map((it) => {
-            const active = path === it.href;
+            const href = it.href.replace(/\/+$/, "") || "/";
+            const active =
+              normalizedPath === href ||
+              (href !== "/retailer" && normalizedPath.startsWith(`${href}/`));
             return (
               <Link key={it.href} href={it.href} className={`rsb-link${active ? " active" : ""}`} aria-current={active ? "page" : undefined}>
                 <it.Icon size={17} className="rsb-icon" />

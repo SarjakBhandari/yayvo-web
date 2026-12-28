@@ -4,18 +4,32 @@ import React, { useState } from "react";
 import { handleRequestPasswordReset } from "@/lib/actions/auth-actions";
 import { Mail, Loader2, ArrowLeft, CheckCircle } from "lucide-react";
 import Link from "next/link";
+import { emailField } from "@/lib/validation";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ success: boolean; message: string } | null>(null);
+  const [emailError, setEmailError] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const parsedEmail = emailField.safeParse(email);
+    if (!parsedEmail.success) {
+      setEmailError(parsedEmail.error.issues[0]?.message ?? "Enter a valid email address");
+      return;
+    }
+
+    setEmailError("");
     setSubmitting(true);
     try {
-      const res = await handleRequestPasswordReset(email);
+      const res = await handleRequestPasswordReset(parsedEmail.data);
       setStatus(res);
+    } catch (error) {
+      setStatus({
+        success: false,
+        message: error instanceof Error ? error.message : "Could not request a password reset.",
+      });
     } finally {
       setSubmitting(false);
     }
@@ -160,9 +174,11 @@ export default function ForgotPasswordPage() {
                       type="email" className="fp-input"
                       placeholder="you@example.com"
                       value={email} onChange={(e) => setEmail(e.target.value)}
+                      aria-invalid={Boolean(emailError)}
                       required
                     />
                   </div>
+                  {emailError && <div role="alert" className="fp-error">{emailError}</div>}
                 </div>
                 {status && !status.success && <div className="fp-error">{status.message}</div>}
                 <button type="submit" className="fp-submit-btn" disabled={submitting}>

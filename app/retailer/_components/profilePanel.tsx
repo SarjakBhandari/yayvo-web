@@ -63,8 +63,11 @@ export default function RetailerProfilePanel({ retailer, onEditProfile }: Props)
         toast.success("Logo updated!");
       }
     } catch (err: any) {
-      console.error("Upload failed", err);
-      toast.error("Failed to upload logo.");
+      const status = err?.response?.status;
+      const message = err?.response?.data?.message;
+      const errorMessage = typeof err?.message === "string" ? err.message : undefined;
+      console.error("Upload failed", { status, message, errorMessage });
+      toast.error(message || errorMessage || "Failed to upload logo.");
     } finally {
       setSaving(false);
     }

@@ -97,20 +97,53 @@ export default async function RetailerProductsPage() {
         .rp-content::-webkit-scrollbar-thumb { background: #D4C8B4; border-radius: 4px; }
 
         @media (max-width: 768px) {
-          .rp-sidebar-col { display: none; }
-          .rp-main { padding: 20px; }
+          .rp-root { height: 100dvh; }
+          .rp-sidebar-col {
+            position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+            flex: none; padding: 0;
+          }
+          .rp-sidebar-panel {
+            flex: none; height: auto; overflow: visible;
+            border: 0; border-top: 1px solid #E8E4DC; border-radius: 0;
+            box-shadow: 0 -6px 22px rgba(26,22,18,0.08);
+          }
+          .rp-sidebar-panel .rsb-aside {
+            height: auto; flex-direction: row; align-items: center;
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+          }
+          .rp-sidebar-panel .rsb-logo,
+          .rp-sidebar-panel .rsb-section-label,
+          .rp-sidebar-panel .rsb-divider { display: none; }
+          .rp-sidebar-panel .rsb-nav {
+            flex-direction: row; align-items: center; justify-content: space-around;
+            gap: 0;
+          }
+          .rp-sidebar-panel .rsb-link {
+            flex: 1; min-width: 0; flex-direction: column; justify-content: center;
+            gap: 4px; padding: 8px 3px; font-size: 10px; text-align: center;
+          }
+          .rp-sidebar-panel .rsb-link.active::before {
+            left: 50%; top: 1px; transform: translateX(-50%);
+            width: 20px; height: 2px; border-radius: 2px;
+          }
+          .rp-sidebar-panel .rsb-aside > div:last-child { display: flex; align-items: center; }
+          .rp-sidebar-panel .rsb-logout-btn {
+            width: 40px; height: 40px; justify-content: center; padding: 0;
+          }
+          .rp-sidebar-panel .rsb-logout-btn span { display: none; }
+          .rp-main { height: 100%; padding: 20px 16px calc(96px + env(safe-area-inset-bottom)); }
         }
       `}</style>
 
-      <div className="rp-root">
+      <div className="rp-root mobile-role-shell">
         <div className="rp-blob rp-blob-1" />
         <div className="rp-blob rp-blob-2" />
 
-        <div className="rp-sidebar-col">
-          <div className="rp-sidebar-panel"><Sidebar /></div>
+        <div className="rp-sidebar-col mobile-role-sidebar-col">
+          <div className="rp-sidebar-panel mobile-role-sidebar-panel"><Sidebar /></div>
         </div>
 
-        <main className="rp-main">
+        <main className="rp-main mobile-role-main">
           <div className="rp-header">
             <div className="rp-heading-group">
               <div className="rp-eyebrow">Market</div>

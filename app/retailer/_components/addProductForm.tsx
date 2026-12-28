@@ -1,6 +1,6 @@
 // src/app/retailer/_components/addProductForm.tsx
 "use client";
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useCreateProduct } from "../_hooks/useCreateProducts";
 import { Loader2, Upload } from "lucide-react";
 
@@ -41,8 +41,18 @@ export default function AddProductForm({
   ]);
 
   const selectedSet = useMemo(() => new Set(targetSentiment), [targetSentiment]);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  const previewUrl = file ? URL.createObjectURL(file) : null;
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl(null);
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
 
   return (
     <>
@@ -184,14 +194,14 @@ export default function AddProductForm({
         onSubmit={async (e) => { e.preventDefault(); await handleSubmit(); }}
       >
         <div className="apf-field">
-          <label className="apf-label">Title *</label>
-          <input className="apf-input" value={title} onChange={handleTitle} placeholder="Give your product a title…" />
+          <label className="apf-label" htmlFor="product-title">Title *</label>
+          <input id="product-title" className="apf-input" value={title} onChange={handleTitle} placeholder="Give your product a title…" aria-invalid={Boolean(errors.title)} />
           {errors.title && <span className="apf-err">{errors.title}</span>}
         </div>
 
         <div className="apf-field">
-          <label className="apf-label">Description</label>
-          <textarea className="apf-textarea" value={description} onChange={handleDescription} placeholder="Describe what makes this product special…" />
+          <label className="apf-label" htmlFor="product-description">Description</label>
+          <textarea id="product-description" className="apf-textarea" value={description} onChange={handleDescription} placeholder="Describe what makes this product special…" />
         </div>
 
         <div className="apf-field">
@@ -205,7 +215,7 @@ export default function AddProductForm({
               <input type="file" accept="image/*" onChange={handleFile} />
               <div className="apf-dropzone-icon"><Upload size={20} /></div>
               <div className="apf-dropzone-label">Drop an image or click to browse</div>
-              <div className="apf-dropzone-sub">PNG, JPG, WEBP up to 10 MB</div>
+              <div className="apf-dropzone-sub">JPEG, PNG or WebP · images are compressed during upload</div>
             </div>
           )}
         </div>

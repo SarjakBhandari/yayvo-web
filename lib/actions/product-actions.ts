@@ -14,8 +14,7 @@ import {
 import { getAuthToken } from "../cookie";
 import { API } from "../api/endpoints";
 import { ProductListResponse, Product } from "../../app/retailer/_schemas/product.schema";
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5050";
+import { apiUrl } from "../url";
 
 /* ---------------------------
    Client-side re-exports
@@ -53,7 +52,7 @@ async function fetchWithAuth(path: string, opts: RequestInit = {}) {
   };
   if (token) headers["Authorization"] = `Bearer ${token}`;
 
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const res = await fetch(apiUrl(path), {
     ...opts,
     headers,
     cache: "no-store",
@@ -91,7 +90,7 @@ export async function serverUploadProductImage(productId: string, file: File) {
 
   const headers: Record<string, string> | undefined = token ? { Authorization: `Bearer ${token}` } : undefined;
 
-  const res = await fetch(`${BASE_URL}${API.PRODUCTS.IMAGE.replace(":id", encodeURIComponent(productId))}`, {
+  const res = await fetch(apiUrl(API.PRODUCTS.IMAGE.replace(":id", encodeURIComponent(productId))), {
     method: "POST",
     headers,
     body: form,

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useUser } from "@/app/admin/_hooks/useUsers";
 import { updateRetailer } from "@/lib/api/admin";
+import { retailerProfileUpdateSchema } from "@/app/admin/_schema/profile-form.schema";
 import AdminShell from "@/app/admin/_components/AdminShell";
 import {
   Store, ArrowLeft,
@@ -34,6 +35,7 @@ export default function EditRetailer() {
   const { user, loading } = useUser(id, "retailer");
   const [form, setForm] = useState<any>(null);
   const [saving, setSaving] = useState(false);
+  const [validationError, setValidationError] = useState("");
 
   useEffect(() => {
     if (user) {
@@ -49,13 +51,20 @@ export default function EditRetailer() {
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
+    const parsed = retailerProfileUpdateSchema.safeParse(form);
+    if (!parsed.success) {
+      setValidationError(parsed.error.issues[0]?.message ?? "Check the form fields");
+      return;
+    }
+
+    setValidationError("");
     setSaving(true);
     try {
-      await updateRetailer(id, form);
+      await updateRetailer(id, parsed.data);
       router.push(`/admin/retailers/${id}`);
     } catch (err) {
       console.error(err);
-      alert("Update failed");
+      setValidationError(err instanceof Error ? err.message : "Update failed");
     } finally {
       setSaving(false);
     }
@@ -232,6 +241,7 @@ export default function EditRetailer() {
 
           <form onSubmit={handleSave}>
             <div className="er-body">
+              {validationError && <div role="alert" className="er-validation-error" style={{ color: "#C0392B", marginBottom: 16 }}>{validationError}</div>}
               <div className="er-grid">
 
                 <Field icon={<User size={14} />} label="Owner Name">
@@ -239,7 +249,8 @@ export default function EditRetailer() {
                     className="er-input"
                     placeholder="Owner full name"
                     value={form.ownerName}
-                    onChange={(e) => setForm({ ...form, ownerName: e.target.value })}
+                    aria-invalid={Boolean(validationError && !form.ownerName.trim())}
+                    onChange={(e) => { setForm({ ...form, ownerName: e.target.value }); setValidationError(""); }}
                   />
                 </Field>
 
@@ -248,7 +259,8 @@ export default function EditRetailer() {
                     className="er-input"
                     placeholder="Company Ltd."
                     value={form.organizationName}
-                    onChange={(e) => setForm({ ...form, organizationName: e.target.value })}
+                    aria-invalid={Boolean(validationError && !form.organizationName.trim())}
+                    onChange={(e) => { setForm({ ...form, organizationName: e.target.value }); setValidationError(""); }}
                   />
                 </Field>
 
@@ -257,7 +269,8 @@ export default function EditRetailer() {
                     className="er-input"
                     placeholder="+977 9800000000"
                     value={form.phoneNumber}
-                    onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
+                    aria-invalid={Boolean(validationError)}
+                    onChange={(e) => { setForm({ ...form, phoneNumber: e.target.value }); setValidationError(""); }}
                   />
                 </Field>
 

@@ -1,7 +1,8 @@
 // src/app/retailer/_components/RetaileProductCard.tsx
 "use client";
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import type { Product } from "../_schemas/product.schema";
+import { CreateProductFormSchema } from "../_schemas/product.schema";
 import { deleteProductClient, serverUploadProductImage, updateProductClient } from "../../../lib/actions/product-actions";
 import { toast } from "react-toastify";
 import { X, Edit2, Trash2, Camera, Loader2, Save, ShoppingBag } from "lucide-react";
@@ -29,14 +30,27 @@ export default function RetailerProductCard({ product, onDeleted, onUpdated }: P
   const [isDeleting, setIsDeleting] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [titleError, setTitleError] = useState("");
 
   const [title, setTitle] = useState(product.title);
   const [description, setDescription] = useState(product.description || "");
   const [targetSentiment, setTargetSentiment] = useState<string[]>(product.targetSentiment || []);
   const selectedSet = useMemo(() => new Set(targetSentiment), [targetSentiment]);
 
+  useEffect(() => {
+    if (!imageFile) {
+      setPreviewUrl(null);
+      return;
+    }
+
+    const url = URL.createObjectURL(imageFile);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [imageFile]);
+
   const imgSrc = imageFile
-    ? URL.createObjectURL(imageFile)
+    ? previewUrl
     : product.image ? `${BASE_URL}${product.image}` : null;
 
   const iconSrc = product.retailerIcon ? `${BASE_URL}${product.retailerIcon}` : null;
@@ -61,10 +75,15 @@ export default function RetailerProductCard({ product, onDeleted, onUpdated }: P
   }
 
   async function handleUpdate() {
-    if (!title.trim()) { toast.warn("Title cannot be empty."); return; }
+    const parsed = CreateProductFormSchema.safeParse({ title, description, targetSentiment });
+    if (!parsed.success) {
+      setTitleError(parsed.error.issues[0]?.message ?? "Check the product fields");
+      return;
+    }
+    setTitleError("");
     setIsSaving(true);
     try {
-      const updated = await updateProductClient(product._id, { title, description, targetSentiment });
+      const updated = await updateProductClient(product._id, parsed.data);
       toast.success("Product updated!");
       onUpdated?.(updated);
       setMode("view");
@@ -80,10 +99,11 @@ export default function RetailerProductCard({ product, onDeleted, onUpdated }: P
     if (!f) return;
     setIsUploading(true);
     try {
-      await serverUploadProductImage(product._id, f);
+      const response = await serverUploadProductImage(product._id, f);
       toast.success("Image updated!");
-      setImageFile(f);
-      onUpdated?.({ ...product, image: URL.createObjectURL(f) } as Product);
+      setImageFile(null);
+      const updatedProduct = response?.data as Product | undefined;
+      if (updatedProduct) onUpdated?.(updatedProduct);
     } catch (err: any) {
       toast.error(err?.message || "Failed to update image.");
     } finally {
@@ -410,7 +430,15 @@ export default function RetailerProductCard({ product, onDeleted, onUpdated }: P
 
                 <div className="rpc-field">
                   <label className="rpc-field-label">Title *</label>
-                  <input className="rpc-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Product title…" />
+                  <input
+                    className="rpc-input"
+                    value={title}
+                    onChange={(e) => { setTitle(e.target.value); setTitleError(""); }}
+                    placeholder="Product title…"
+                    required
+                    aria-invalid={Boolean(titleError)}
+                  />
+                  {titleError && <span role="alert">{titleError}</span>}
                 </div>
 
                 <div className="rpc-field">

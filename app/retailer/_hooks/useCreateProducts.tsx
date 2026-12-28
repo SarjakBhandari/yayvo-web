@@ -2,7 +2,8 @@
 import { createProduct, CreateProductPayload, uploadProductImage } from "@/lib/api/products";
 import { getUserData } from "@/lib/cookie";
 import { getRetailerByAuthId } from "@/lib/api/retailer";
-import { useCallback, useState, useEffect } from "react";
+import { CreateProductFormSchema } from "../_schemas/product.schema";
+import { useCallback, useState, useEffect, type ChangeEvent } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -14,7 +15,7 @@ export function useCreateProduct(onCreated?: (created: any) => void) {
   const [retailerIcon, setRetailerIcon] = useState<string>("");
   const [targetSentiment, setTargetSentiment] = useState<string[]>([]);
   const [file, setFile] = useState<File | null>(null);
-  const [errors, setErrors] = useState<any>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Load retailer info from cookie/API on mount
@@ -58,9 +59,12 @@ export function useCreateProduct(onCreated?: (created: any) => void) {
     })();
   }, []);
 
-  const handleTitle = useCallback((e: any) => setTitle(e.target.value), []);
-  const handleDescription = useCallback((e: any) => setDescription(e.target.value), []);
-  const handleFile = useCallback((e: any) => {
+  const handleTitle = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setTitle(e.target.value);
+    setErrors((current) => ({ ...current, title: "" }));
+  }, []);
+  const handleDescription = useCallback((e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value), []);
+  const handleFile = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0] || null;
     setFile(f);
   }, []);
@@ -71,12 +75,20 @@ export function useCreateProduct(onCreated?: (created: any) => void) {
 
   const handleSubmit = useCallback(async () => {
     setErrors({});
-    if (!title) {
-      setErrors((e: any) => ({ ...e, title: "Title is required" }));
-      return toast.error("Title is required");
+    const parsedForm = CreateProductFormSchema.safeParse({
+      title,
+      description,
+      targetSentiment,
+    });
+    if (!parsedForm.success) {
+      const fieldErrors = Object.fromEntries(
+        parsedForm.error.issues.map((issue) => [String(issue.path[0]), issue.message]),
+      );
+      setErrors(fieldErrors);
+      return toast.error(parsedForm.error.issues[0]?.message ?? "Check the form fields");
     }
     if (!retailerAuthId) {
-      setErrors((e: any) => ({ ...e, general: "Retailer not found" }));
+      setErrors((current) => ({ ...current, general: "Retailer not found" }));
       return toast.error("Retailer not found");
     }
 
@@ -84,19 +96,17 @@ export function useCreateProduct(onCreated?: (created: any) => void) {
       // this can happen if the form is submitted before the async user/retailer
       // fetch completes.  prevent products from being created with empty
       // retailer metadata.
-      setErrors((e: any) => ({ ...e, general: "Retailer information is loading" }));
+      setErrors((current) => ({ ...current, general: "Retailer information is loading" }));
       return toast.error("Retailer information is loading");
     }
 
     setIsSubmitting(true);
     try {
       const payload: CreateProductPayload = {
-        title,
-        description,
+        ...parsedForm.data,
         retailerAuthId,
         retailerName,
         retailerIcon,
-        targetSentiment,
       };
 
       const created = await createProduct(payload);
@@ -116,7 +126,7 @@ export function useCreateProduct(onCreated?: (created: any) => void) {
     } catch (err: any) {
       console.error("Create product failed", err);
       const message = err?.response?.data?.message || err.message || "Failed to create product";
-      setErrors((e: any) => ({ ...e, general: message }));
+      setErrors((current) => ({ ...current, general: message }));
       toast.error(message);
     } finally {
       setIsSubmitting(false);

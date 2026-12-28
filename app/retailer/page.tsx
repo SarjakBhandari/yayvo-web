@@ -115,17 +115,55 @@ export default async function RetailerDashboardPage() {
         .rd-section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
         .rd-section-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #1A1612; letter-spacing: -0.02em; }
         .rd-section-count { font-size: 12px; color: #B8A898; background: #FAFAF8; border: 1px solid #E8E4DC; border-radius: 30px; padding: 5px 13px; font-weight: 500; }
+
+        @media (max-width: 768px) {
+          .rd-root { height: 100dvh; }
+          .rd-sidebar-col {
+            position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+            flex: none; padding: 0;
+          }
+          .rd-sidebar-panel {
+            flex: none; height: auto; overflow: visible;
+            border: 0; border-top: 1px solid #E8E4DC; border-radius: 0;
+            box-shadow: 0 -6px 22px rgba(26,22,18,0.08);
+          }
+          .rd-sidebar-panel .rsb-aside {
+            height: auto; flex-direction: row; align-items: center;
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+          }
+          .rd-sidebar-panel .rsb-logo,
+          .rd-sidebar-panel .rsb-section-label,
+          .rd-sidebar-panel .rsb-divider { display: none; }
+          .rd-sidebar-panel .rsb-nav {
+            flex-direction: row; align-items: center; justify-content: space-around;
+            gap: 0;
+          }
+          .rd-sidebar-panel .rsb-link {
+            flex: 1; min-width: 0; flex-direction: column; justify-content: center;
+            gap: 4px; padding: 8px 3px; font-size: 10px; text-align: center;
+          }
+          .rd-sidebar-panel .rsb-link.active::before {
+            left: 50%; top: 1px; transform: translateX(-50%);
+            width: 20px; height: 2px; border-radius: 2px;
+          }
+          .rd-sidebar-panel .rsb-aside > div:last-child { display: flex; align-items: center; }
+          .rd-sidebar-panel .rsb-logout-btn {
+            width: 40px; height: 40px; justify-content: center; padding: 0;
+          }
+          .rd-sidebar-panel .rsb-logout-btn span { display: none; }
+          .rd-main { height: 100%; padding: 20px 16px calc(96px + env(safe-area-inset-bottom)); }
+        }
       `}</style>
 
-      <div className="rd-root">
+      <div className="rd-root mobile-role-shell">
         <div className="rd-blob rd-blob-1" />
         <div className="rd-blob rd-blob-2" />
 
-        <div className="rd-sidebar-col">
-          <div className="rd-sidebar-panel"><Sidebar /></div>
+        <div className="rd-sidebar-col mobile-role-sidebar-col">
+          <div className="rd-sidebar-panel mobile-role-sidebar-panel"><Sidebar /></div>
         </div>
 
-        <main className="rd-main">
+        <main className="rd-main mobile-role-main">
           <div className="rd-header">
             <div className="rd-eyebrow">Welcome back</div>
             <h1 className="rd-heading">Dashboard</h1>

@@ -14,9 +14,7 @@ export async function uploadReviewImage(reviewId: string, file: File): Promise<a
   const url = REVIEWS.IMAGE.replace(":id", reviewId);
   const fd = new FormData();
   fd.append("image", file);
-  const { data } = await api.post(url, fd, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  const { data } = await api.post(url, fd);
   return data;
 }
 

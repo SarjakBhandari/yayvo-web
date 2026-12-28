@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useUser } from "@/app/admin/_hooks/useUsers";
 import { updateConsumer } from "@/lib/api/admin";
+import { consumerProfileUpdateSchema } from "@/app/admin/_schema/profile-form.schema";
 import AdminShell from "@/app/admin/_components/AdminShell";
 import {
   UserPen, ArrowLeft,
@@ -34,6 +35,7 @@ export default function EditConsumer() {
   const { user, loading } = useUser(id, "consumer");
   const [form, setForm] = useState<any>(null);
   const [saving, setSaving] = useState(false);
+  const [validationError, setValidationError] = useState("");
 
   useEffect(() => {
     if (user) {
@@ -49,13 +51,20 @@ export default function EditConsumer() {
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
+    const parsed = consumerProfileUpdateSchema.safeParse(form);
+    if (!parsed.success) {
+      setValidationError(parsed.error.issues[0]?.message ?? "Check the form fields");
+      return;
+    }
+
+    setValidationError("");
     setSaving(true);
     try {
-      await updateConsumer(id, form);
+      await updateConsumer(id, parsed.data);
       router.push(`/admin/consumers/${id}`);
     } catch (err) {
       console.error(err);
-      alert("Update failed");
+      setValidationError(err instanceof Error ? err.message : "Update failed");
     } finally {
       setSaving(false);
     }
@@ -234,6 +243,7 @@ export default function EditConsumer() {
 
           <form onSubmit={handleSave}>
             <div className="ec-body">
+              {validationError && <div role="alert" className="ec-validation-error" style={{ color: "#C0392B", marginBottom: 16 }}>{validationError}</div>}
               <div className="ec-grid">
 
                 <Field icon={<User size={14} />} label="Full Name">
@@ -241,7 +251,8 @@ export default function EditConsumer() {
                     className="ec-input"
                     placeholder="Jane Doe"
                     value={form.fullName}
-                    onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                    aria-invalid={Boolean(validationError && !form.fullName.trim())}
+                    onChange={(e) => { setForm({ ...form, fullName: e.target.value }); setValidationError(""); }}
                   />
                 </Field>
 
@@ -250,7 +261,8 @@ export default function EditConsumer() {
                     className="ec-input"
                     placeholder="+977 9800000000"
                     value={form.phoneNumber}
-                    onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
+                    aria-invalid={Boolean(validationError)}
+                    onChange={(e) => { setForm({ ...form, phoneNumber: e.target.value }); setValidationError(""); }}
                   />
                 </Field>
 

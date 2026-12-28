@@ -109,19 +109,19 @@ export default async function ConsumerProfilePage() {
         }
       `}</style>
 
-      <div className="profile-root">
+      <div className="profile-root mobile-role-shell">
         <div className="profile-blob profile-blob-1" />
         <div className="profile-blob profile-blob-2" />
 
         {/* Sidebar */}
-        <div className="profile-sidebar-col">
-          <div className="profile-sidebar-panel">
+        <div className="profile-sidebar-col mobile-role-sidebar-col">
+          <div className="profile-sidebar-panel mobile-role-sidebar-panel">
             <Sidebar />
           </div>
         </div>
 
         {/* Main */}
-        <main className="profile-main">
+        <main className="profile-main mobile-role-main">
           <div className="profile-inner">
             <ProfilePanel consumer={consumer} />
             <div className="profile-section-divider" />

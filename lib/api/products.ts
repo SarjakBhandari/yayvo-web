@@ -24,9 +24,7 @@ export async function uploadProductImage(productId: string, file: File) {
   const fd = new FormData();
   fd.append("image", file);
   const url = API.PRODUCTS.IMAGE.replace(":id", productId);
-  const { data } = await api.post(url, fd, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  const { data } = await api.post(url, fd);
   return data;
 }
 

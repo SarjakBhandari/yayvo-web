@@ -149,21 +149,21 @@ export default async function ExplorePage() {
         }
       `}</style>
 
-      <div className="exp-root">
+      <div className="exp-root mobile-role-shell">
         {/* Blobs */}
         <div className="exp-blob exp-blob-1" />
         <div className="exp-blob exp-blob-2" />
         <div className="exp-blob exp-blob-3" />
 
         {/* Sidebar */}
-        <div className="exp-sidebar-col">
-          <div className="exp-sidebar-panel">
+        <div className="exp-sidebar-col mobile-role-sidebar-col">
+          <div className="exp-sidebar-panel mobile-role-sidebar-panel">
             <Sidebar />
           </div>
         </div>
 
         {/* Main */}
-        <main className="exp-main">
+        <main className="exp-main mobile-role-main">
           <div className="exp-topbar">
             <div className="exp-heading-group">
               <div className="exp-eyebrow">Discover</div>

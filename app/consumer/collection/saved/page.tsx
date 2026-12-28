@@ -44,18 +44,18 @@ export default function SavedCollectionsPage() {
   return (
     <>
       <PageStyles />
-      <div className="col-root">
+      <div className="col-root mobile-role-shell">
         {/* Ambient blobs */}
         <div className="col-blob col-blob-1" />
         <div className="col-blob col-blob-2" />
 
         {/* Sidebar */}
-        <div className="col-sidebar-col">
-          <div className="col-sidebar-panel"><Sidebar /></div>
+        <div className="col-sidebar-col mobile-role-sidebar-col">
+          <div className="col-sidebar-panel mobile-role-sidebar-panel"><Sidebar /></div>
         </div>
 
         {/* Main */}
-        <main className="col-main">
+        <main className="col-main mobile-role-main">
           <div className="col-header">
             <div className="col-eyebrow">My Collection</div>
             <h1 className="col-heading">Saved</h1>

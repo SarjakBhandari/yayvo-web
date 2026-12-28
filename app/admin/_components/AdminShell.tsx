@@ -44,20 +44,56 @@ export default function AdminShell({ title, eyebrow = "Admin", back, children }:
         .ash-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #1A1612; letter-spacing: -0.025em; line-height: 1.12; }
 
         @media (max-width: 768px) {
-          .ash-sidebar-col { display: none; }
-          .ash-main-col { padding: 16px; }
+          .ash-root { height: 100dvh; }
+          .ash-sidebar-col {
+            position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+            flex: none; padding: 0;
+          }
+          .ash-sidebar-panel {
+            flex: none; height: auto; overflow: visible;
+            border: 0; border-top: 1px solid #E8E4DC; border-radius: 0;
+            box-shadow: 0 -6px 22px rgba(26,22,18,0.08);
+          }
+          .ash-sidebar-col .asb {
+            height: auto; flex-direction: row; align-items: center;
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+          }
+          .ash-sidebar-col .asb-logo,
+          .ash-sidebar-col .asb-section-label,
+          .ash-sidebar-col .asb-divider { display: none; }
+          .ash-sidebar-col .asb-nav {
+            flex-direction: row; align-items: center; justify-content: space-around;
+            gap: 0;
+          }
+          .ash-sidebar-col .asb-link {
+            flex: 1; min-width: 0; flex-direction: column; justify-content: center;
+            gap: 4px; padding: 8px 3px; font-size: 10px; text-align: center;
+          }
+          .ash-sidebar-col .asb-link.active::before {
+            left: 50%; top: 1px; transform: translateX(-50%);
+            width: 20px; height: 2px; border-radius: 2px;
+          }
+          .ash-sidebar-col .asb-logout {
+            width: 40px; height: 40px; justify-content: center; padding: 0;
+          }
+          .ash-sidebar-col .asb-logout span { display: none; }
+          .ash-main-col {
+            padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+          }
+          .ash-main-inner { overflow: visible; }
         }
       `}</style>
 
-      <div className="ash-root">
+      <div className="ash-root mobile-role-shell">
         <div className="ash-blob ash-blob-1" />
         <div className="ash-blob ash-blob-2" />
 
-        <div className="ash-sidebar-col">
-          <div className="ash-sidebar-panel"><AdminSidebar /></div>
+        <div className="ash-sidebar-col mobile-role-sidebar-col">
+          <div className="ash-sidebar-panel mobile-role-sidebar-panel"><AdminSidebar /></div>
         </div>
 
-        <div className="ash-main-col">
+        <div className="ash-main-col mobile-role-main">
           <div className="ash-main-inner">
             <div className="ash-page-header">
               {back && (

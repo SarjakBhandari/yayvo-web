@@ -1,5 +1,5 @@
 "use client";
-import { Mail, Lock, Loader2 } from "lucide-react";
+import { Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useLoginForm } from "../_hooks/use-login";
 import Image from "next/image";
@@ -12,6 +12,7 @@ export default function LoginForm() {
   } = useLoginForm();
 
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <>
@@ -155,6 +156,15 @@ export default function LoginForm() {
           background: #FAFAF8; color: #1A1612; outline: none;
           transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
+        .lf-input-password { padding-right: 44px; }
+        .lf-password-toggle {
+          position: absolute; right: 10px;
+          display: flex; align-items: center; justify-content: center;
+          width: 30px; height: 30px; border: 0; border-radius: 8px;
+          background: transparent; color: #9C8E7A; cursor: pointer;
+          transition: background 0.18s ease, color 0.18s ease;
+        }
+        .lf-password-toggle:hover { background: #F0EBE1; color: #1A1612; }
         .lf-input::placeholder { color: #B8A898; }
         .lf-input:focus { border-color: #C9A96E; box-shadow: 0 0 0 3px rgba(201,169,110,0.12); }
         .lf-input:focus ~ .lf-input-icon,
@@ -242,15 +252,18 @@ export default function LoginForm() {
               }}
             >
               <div className="lf-field">
-                <label className="lf-label">Email</label>
+                <label className="lf-label" htmlFor="login-email">Email</label>
                 <div className="lf-input-wrap">
                   <span className="lf-input-icon"><Mail size={15} /></span>
                   <input
+                    id="login-email"
                     type="email"
                     value={email}
                     onChange={handleEmail}
                     placeholder="you@example.com"
                     className={`lf-input${errors.email ? " error" : ""}`}
+                    autoComplete="email"
+                    aria-invalid={Boolean(errors.email)}
                     required
                   />
                 </div>
@@ -258,17 +271,29 @@ export default function LoginForm() {
               </div>
 
               <div className="lf-field">
-                <label className="lf-label">Password</label>
+                <label className="lf-label" htmlFor="login-password">Password</label>
                 <div className="lf-input-wrap">
                   <span className="lf-input-icon"><Lock size={15} /></span>
                   <input
-                    type="password"
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={handlePassword}
                     placeholder="Your password"
-                    className={`lf-input${errors.password ? " error" : ""}`}
+                    className={`lf-input lf-input-password${errors.password ? " error" : ""}`}
+                    autoComplete="current-password"
+                    aria-invalid={Boolean(errors.password)}
                     required
                   />
+                  <button
+                    type="button"
+                    className="lf-password-toggle"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
                 </div>
                 {errors.password && <span className="lf-err">{errors.password}</span>}
               </div>

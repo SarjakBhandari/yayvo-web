@@ -26,5 +26,11 @@ export const ProductListResponseSchema = z.object({
   total: z.number().optional(),
 });
 
+export const CreateProductFormSchema = z.object({
+  title: z.string().trim().min(1, "Title is required"),
+  description: z.string().trim(),
+  targetSentiment: z.array(z.string()),
+});
+
 export type Product = z.infer<typeof ProductSchema>;
 export type ProductListResponse = z.infer<typeof ProductListResponseSchema>;

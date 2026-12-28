@@ -15,6 +15,8 @@ export function useRetailerRegister(onSuccess?: (res: AuthResponse) => void) {
 
   const form = useForm<RetailerData>({
     resolver: zodResolver(retailerSchema),
+    mode: "onBlur",
+    reValidateMode: "onChange",
   });
 
   const onSubmit = async (data: RetailerData) => {

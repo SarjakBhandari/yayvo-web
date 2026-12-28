@@ -17,6 +17,7 @@ import { handleLogout } from "@/lib/actions/auth-actions";
 export default function Sidebar() {
   const router = useRouter();
   const path = usePathname() || "/consumer/";
+  const normalizedPath = path.replace(/\/+$/, "") || "/";
 
   async function onLogout() {
     try {
@@ -207,7 +208,10 @@ export default function Sidebar() {
         <div className="sb-section-label">Menu</div>
         <nav className="sb-nav" aria-label="Main navigation">
           {items.map((it) => {
-            const active = path === it.href;
+            const href = it.href.replace(/\/+$/, "") || "/";
+            const active =
+              normalizedPath === href ||
+              (href !== "/consumer" && normalizedPath.startsWith(`${href}/`));
             return (
               <Link
                 key={it.href}

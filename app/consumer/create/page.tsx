@@ -81,17 +81,17 @@ export default async function CreatePage() {
         }
       `}</style>
 
-      <div className="create-root">
+      <div className="create-root mobile-role-shell">
         <div className="create-blob create-blob-1" />
         <div className="create-blob create-blob-2" />
 
-        <div className="create-sidebar-col">
-          <div className="create-sidebar-panel">
+        <div className="create-sidebar-col mobile-role-sidebar-col">
+          <div className="create-sidebar-panel mobile-role-sidebar-panel">
             <Sidebar />
           </div>
         </div>
 
-        <div className="create-main-col">
+        <div className="create-main-col mobile-role-main">
           <CreateClient userData={userData} />
         </div>
       </div>

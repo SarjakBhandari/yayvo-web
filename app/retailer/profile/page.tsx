@@ -70,20 +70,56 @@ export default async function RetailerProfilePage() {
         .rprof-inner { max-width: 860px; width: 100%; }
 
         @media (max-width: 768px) {
-          .rprof-sidebar-col { display: none; }
-          .rprof-main { padding: 20px; }
+          .rprof-root { height: 100dvh; }
+          .rprof-sidebar-col {
+            position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+            flex: none; padding: 0;
+          }
+          .rprof-sidebar-panel {
+            flex: none; height: auto; overflow: visible;
+            border: 0; border-top: 1px solid #E8E4DC; border-radius: 0;
+            box-shadow: 0 -6px 22px rgba(26,22,18,0.08);
+          }
+          .rprof-sidebar-panel .rsb-aside {
+            height: auto; flex-direction: row; align-items: center;
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+          }
+          .rprof-sidebar-panel .rsb-logo,
+          .rprof-sidebar-panel .rsb-section-label,
+          .rprof-sidebar-panel .rsb-divider { display: none; }
+          .rprof-sidebar-panel .rsb-nav {
+            flex-direction: row; align-items: center; justify-content: space-around;
+            gap: 0;
+          }
+          .rprof-sidebar-panel .rsb-link {
+            flex: 1; min-width: 0; flex-direction: column; justify-content: center;
+            gap: 4px; padding: 8px 3px; font-size: 10px; text-align: center;
+          }
+          .rprof-sidebar-panel .rsb-link.active::before {
+            left: 50%; top: 1px; transform: translateX(-50%);
+            width: 20px; height: 2px; border-radius: 2px;
+          }
+          .rprof-sidebar-panel .rsb-aside > div:last-child { display: flex; align-items: center; }
+          .rprof-sidebar-panel .rsb-logout-btn {
+            width: 40px; height: 40px; justify-content: center; padding: 0;
+          }
+          .rprof-sidebar-panel .rsb-logout-btn span { display: none; }
+          .rprof-main {
+            height: 100%; padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+          }
         }
       `}</style>
 
-      <div className="rprof-root">
+      <div className="rprof-root mobile-role-shell">
         <div className="rprof-blob rprof-blob-1" />
         <div className="rprof-blob rprof-blob-2" />
 
-        <div className="rprof-sidebar-col">
-          <div className="rprof-sidebar-panel"><Sidebar /></div>
+        <div className="rprof-sidebar-col mobile-role-sidebar-col">
+          <div className="rprof-sidebar-panel mobile-role-sidebar-panel"><Sidebar /></div>
         </div>
 
-        <main className="rprof-main">
+        <main className="rprof-main mobile-role-main">
           <div className="rprof-inner">
             <RetailerProfilePanel retailer={retailer} />
           </div>

@@ -127,7 +127,9 @@ export default function AdminSidebar(): JSX.Element {
         <div className="asb-section-label">Navigation</div>
         <nav className="asb-nav">
           {navItems.map(({ href, label, Icon }) => {
-            const active = pathname === href;
+            const active =
+              pathname === href ||
+              (href !== "/admin" && pathname.startsWith(`${href}/`));
             return (
               <Link
                 key={href}

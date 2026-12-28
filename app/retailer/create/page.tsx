@@ -76,20 +76,53 @@ export default async function RetailerCreatePage() {
         .rc-heading { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: #1A1612; letter-spacing: -0.03em; line-height: 1.1; }
 
         @media (max-width: 768px) {
-          .rc-sidebar-col { display: none; }
-          .rc-main { padding: 20px; }
+          .rc-root { height: 100dvh; }
+          .rc-sidebar-col {
+            position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+            flex: none; padding: 0;
+          }
+          .rc-sidebar-panel {
+            flex: none; height: auto; overflow: visible;
+            border: 0; border-top: 1px solid #E8E4DC; border-radius: 0;
+            box-shadow: 0 -6px 22px rgba(26,22,18,0.08);
+          }
+          .rc-sidebar-panel .rsb-aside {
+            height: auto; flex-direction: row; align-items: center;
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+          }
+          .rc-sidebar-panel .rsb-logo,
+          .rc-sidebar-panel .rsb-section-label,
+          .rc-sidebar-panel .rsb-divider { display: none; }
+          .rc-sidebar-panel .rsb-nav {
+            flex-direction: row; align-items: center; justify-content: space-around;
+            gap: 0;
+          }
+          .rc-sidebar-panel .rsb-link {
+            flex: 1; min-width: 0; flex-direction: column; justify-content: center;
+            gap: 4px; padding: 8px 3px; font-size: 10px; text-align: center;
+          }
+          .rc-sidebar-panel .rsb-link.active::before {
+            left: 50%; top: 1px; transform: translateX(-50%);
+            width: 20px; height: 2px; border-radius: 2px;
+          }
+          .rc-sidebar-panel .rsb-aside > div:last-child { display: flex; align-items: center; }
+          .rc-sidebar-panel .rsb-logout-btn {
+            width: 40px; height: 40px; justify-content: center; padding: 0;
+          }
+          .rc-sidebar-panel .rsb-logout-btn span { display: none; }
+          .rc-main { height: 100%; padding: 20px 16px calc(96px + env(safe-area-inset-bottom)); }
         }
       `}</style>
 
-      <div className="rc-root">
+      <div className="rc-root mobile-role-shell">
         <div className="rc-blob rc-blob-1" />
         <div className="rc-blob rc-blob-2" />
 
-        <div className="rc-sidebar-col">
-          <div className="rc-sidebar-panel"><Sidebar /></div>
+        <div className="rc-sidebar-col mobile-role-sidebar-col">
+          <div className="rc-sidebar-panel mobile-role-sidebar-panel"><Sidebar /></div>
         </div>
 
-        <main className="rc-main">
+        <main className="rc-main mobile-role-main">
           <div className="rc-header">
             <div className="rc-eyebrow">Retailer</div>
             <h1 className="rc-heading">Create Product</h1>

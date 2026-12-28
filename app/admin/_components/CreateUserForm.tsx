@@ -4,6 +4,7 @@
 import React, { JSX, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buildConsumerFormData, buildRetailerFormData } from "../_utils/formData";
+import { RegisterConsumerDto, RegisterRetailerDto } from "../_schema/registerSchema";
 import { createConsumer, createRetailer } from "@/lib/api/admin";
 import {
   User, Building2, Mail, Lock, Phone, Calendar, Globe,
@@ -22,6 +23,7 @@ export default function CreateUserForm({ initialType = "consumer" }: Props): JSX
   const router = useRouter();
   const [type, setType] = useState<"consumer" | "retailer">(initialType);
   const [loading, setLoading] = useState(false);
+  const [validationErrors, setValidationErrors] = useState<string[]>([]);
 
   const [consumer, setConsumer] = useState<any>({
     email: "", password: "", fullName: "", username: "",
@@ -34,11 +36,29 @@ export default function CreateUserForm({ initialType = "consumer" }: Props): JSX
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const result = type === "consumer"
+      ? RegisterConsumerDto.safeParse(consumer)
+      : RegisterRetailerDto.safeParse(retailer);
+    if (!result.success) {
+      setValidationErrors(result.error.issues.map((issue) => issue.message));
+      return;
+    }
+
+    setValidationErrors([]);
     setLoading(true);
     const loadingId = toast.loading(`Creating ${type}…`);
     try {
-      if (type === "consumer") await createConsumer(buildConsumerFormData(consumer));
-      else await createRetailer(buildRetailerFormData(retailer));
+      if (type === "consumer") {
+        if (result.data === undefined || !("fullName" in result.data)) {
+          throw new Error("Invalid consumer form data");
+        }
+        await createConsumer(buildConsumerFormData(result.data));
+      } else {
+        if (result.data === undefined || !("ownerName" in result.data)) {
+          throw new Error("Invalid retailer form data");
+        }
+        await createRetailer(buildRetailerFormData(result.data));
+      }
       toast.update(loadingId, {
         render: `${type === "consumer" ? "Consumer" : "Retailer"} created!`,
         type: "success", isLoading: false, autoClose: 3000,
@@ -189,8 +209,17 @@ export default function CreateUserForm({ initialType = "consumer" }: Props): JSX
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} encType="multipart/form-data">
+        <form onSubmit={handleSubmit} onInput={() => setValidationErrors([])} encType="multipart/form-data">
           <div className="cuf-body">
+            {validationErrors.length > 0 && (
+              <ul
+                role="alert"
+                className="cuf-validation-errors"
+                style={{ color: "#C0392B", margin: "0 0 16px", paddingLeft: 20 }}
+              >
+                {validationErrors.map((message, index) => <li key={`${message}-${index}`}>{message}</li>)}
+              </ul>
+            )}
             <div className="cuf-grid">
 
               {/* ── Consumer fields ── */}
@@ -211,24 +240,24 @@ export default function CreateUserForm({ initialType = "consumer" }: Props): JSX
                   <input className="cuf-input" placeholder="janedoe"
                     value={consumer.username} onChange={(e) => setConsumer({ ...consumer, username: e.target.value })} required />
                 </Field>
-                <Field icon={<Phone size={14} />} label="Phone">
+                <Field icon={<Phone size={14} />} label="Phone *">
                   <input className="cuf-input" placeholder="+977 9800000000"
-                    value={consumer.phoneNumber} onChange={(e) => setConsumer({ ...consumer, phoneNumber: e.target.value })} />
+                    value={consumer.phoneNumber} onChange={(e) => setConsumer({ ...consumer, phoneNumber: e.target.value })} required />
                 </Field>
                 <Field icon={<Calendar size={14} />} label="Date of Birth">
                   <input className="cuf-input" type="date"
                     value={consumer.dob} onChange={(e) => setConsumer({ ...consumer, dob: e.target.value })} />
                 </Field>
-                <Field icon={<Users size={14} />} label="Gender">
+                <Field icon={<Users size={14} />} label="Gender *">
                   <select className="cuf-select"
-                    value={consumer.gender} onChange={(e) => setConsumer({ ...consumer, gender: e.target.value })}>
+                    value={consumer.gender} onChange={(e) => setConsumer({ ...consumer, gender: e.target.value })} required>
                     <option value="">Select gender</option>
                     {["Male","Female","Other","Prefer not to say"].map((g) => <option key={g} value={g}>{g}</option>)}
                   </select>
                 </Field>
-                <Field icon={<Globe size={14} />} label="Country">
+                <Field icon={<Globe size={14} />} label="Country *">
                   <select className="cuf-select"
-                    value={consumer.country} onChange={(e) => setConsumer({ ...consumer, country: e.target.value })}>
+                    value={consumer.country} onChange={(e) => setConsumer({ ...consumer, country: e.target.value })} required>
                     <option value="">Select country</option>
                     {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
@@ -257,17 +286,17 @@ export default function CreateUserForm({ initialType = "consumer" }: Props): JSX
                   <input className="cuf-input" placeholder="@handle"
                     value={retailer.username} onChange={(e) => setRetailer({ ...retailer, username: e.target.value })} required />
                 </Field>
-                <Field icon={<Phone size={14} />} label="Phone">
+                <Field icon={<Phone size={14} />} label="Phone *">
                   <input className="cuf-input" placeholder="+977 9800000000"
-                    value={retailer.phoneNumber} onChange={(e) => setRetailer({ ...retailer, phoneNumber: e.target.value })} />
+                    value={retailer.phoneNumber} onChange={(e) => setRetailer({ ...retailer, phoneNumber: e.target.value })} required />
                 </Field>
                 <Field icon={<Calendar size={14} />} label="Date of Establishment">
                   <input className="cuf-input" type="date"
                     value={retailer.dateOfEstablishment} onChange={(e) => setRetailer({ ...retailer, dateOfEstablishment: e.target.value })} />
                 </Field>
-                <Field icon={<Globe size={14} />} label="Country">
+                <Field icon={<Globe size={14} />} label="Country *">
                   <select className="cuf-select"
-                    value={retailer.country} onChange={(e) => setRetailer({ ...retailer, country: e.target.value })}>
+                    value={retailer.country} onChange={(e) => setRetailer({ ...retailer, country: e.target.value })} required>
                     <option value="">Select country</option>
                     {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>

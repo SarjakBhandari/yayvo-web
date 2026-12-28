@@ -1,13 +1,15 @@
 "use server";
 import { cookies } from "next/headers";
 
+const secureCookies = process.env.NODE_ENV === "production";
+
 export const setAuthToken = async (token: string) => {
   const cookieStore = await cookies();
   cookieStore.set({
     name: "auth_token",
     value: token,
     httpOnly: true,
-    secure: true,
+    secure: secureCookies,
     sameSite: "strict",
     maxAge: 60 * 60 * 24, // 1 day
   });
@@ -24,7 +26,7 @@ export const setUserData = async (userData: any) => {
     name: "user_data",
     value: JSON.stringify(userData),
     httpOnly: true,
-    secure: true,
+    secure: secureCookies,
     sameSite: "lax",
     maxAge: 60 * 60 * 24,
   });

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { handleResetPassword } from "@/lib/actions/auth-actions";
 import { Lock, Loader2, ArrowLeft, CheckCircle, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { passwordField } from "@/lib/validation";
 
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();
@@ -15,15 +16,27 @@ export default function ResetPasswordPage() {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ success: boolean; message: string } | null>(null);
   const [mismatch, setMismatch] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const parsedPassword = passwordField.safeParse(newPassword);
+    if (!parsedPassword.success) {
+      setPasswordError(parsedPassword.error.issues[0]?.message ?? "Enter a stronger password");
+      return;
+    }
+    setPasswordError("");
     if (newPassword !== confirm) { setMismatch(true); return; }
     setMismatch(false);
     setSubmitting(true);
     try {
       const res = await handleResetPassword(token, newPassword);
       setStatus(res);
+    } catch (error) {
+      setStatus({
+        success: false,
+        message: error instanceof Error ? error.message : "Could not update your password.",
+      });
     } finally {
       setSubmitting(false);
     }
@@ -180,10 +193,12 @@ export default function ResetPasswordPage() {
                       type="password" className="rp-input"
                       placeholder="Min 8 characters"
                       value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
+                      aria-invalid={Boolean(passwordError)}
+                      onChange={(e) => { setNewPassword(e.target.value); setPasswordError(""); }}
                       required
                     />
                   </div>
+                  {passwordError && <span role="alert" className="rp-err">{passwordError}</span>}
                 </div>
                 <div className="rp-field">
                   <label className="rp-label">Confirm Password</label>

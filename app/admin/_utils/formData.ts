@@ -1,5 +1,17 @@
 // admin/utils/formData.ts
-export function buildConsumerFormData(payload: Record<string, any>) {
+import type {
+  RegisterConsumerInput,
+  RegisterRetailerInput,
+} from "../_schema/registerSchema";
+
+type ConsumerFormPayload = Omit<RegisterConsumerInput, "profilePicture"> & {
+  profilePicture?: string | File | null;
+};
+type RetailerFormPayload = Omit<RegisterRetailerInput, "profilePicture"> & {
+  profilePicture?: string | File | null;
+};
+
+export function buildConsumerFormData(payload: ConsumerFormPayload) {
   const fd = new FormData();
   fd.append("email", payload.email ?? "");
   fd.append("password", payload.password ?? "");
@@ -13,7 +25,7 @@ export function buildConsumerFormData(payload: Record<string, any>) {
   return fd;
 }
 
-export function buildRetailerFormData(payload: Record<string, any>) {
+export function buildRetailerFormData(payload: RetailerFormPayload) {
   const fd = new FormData();
   fd.append("email", payload.email ?? "");
   fd.append("password", payload.password ?? "");

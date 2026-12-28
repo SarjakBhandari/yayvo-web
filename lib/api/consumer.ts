@@ -21,9 +21,7 @@ export async function updateConsumer(id: string, payload: Record<string, any>) {
 export async function uploadConsumerPicture(id: string, file: File) {
   const fd = new FormData();
   fd.append("profilePicture", file);
-  const { data } = await api.put(API.Consumer.CONSUMER_PICTURE.replace(":id", id), fd, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  const { data } = await api.put(API.Consumer.CONSUMER_PICTURE.replace(":id", id), fd);
   return data;
 }
 

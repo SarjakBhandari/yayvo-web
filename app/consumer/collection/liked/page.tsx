@@ -52,15 +52,15 @@ export default function LikedCollectionsPage() {
   return (
     <>
       <PageStyles />
-      <div className="col-root">
+      <div className="col-root mobile-role-shell">
         <div className="col-blob col-blob-1" />
         <div className="col-blob col-blob-2" />
 
-        <div className="col-sidebar-col">
-          <div className="col-sidebar-panel"><Sidebar /></div>
+        <div className="col-sidebar-col mobile-role-sidebar-col">
+          <div className="col-sidebar-panel mobile-role-sidebar-panel"><Sidebar /></div>
         </div>
 
-        <main className="col-main">
+        <main className="col-main mobile-role-main">
           <div className="col-header">
             <div className="col-eyebrow">My Collection</div>
             <h1 className="col-heading">Liked</h1>

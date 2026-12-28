@@ -123,11 +123,7 @@ export const handleLogout = async (): Promise<AuthResponse> => {
 
 export const updateProfile = async (formData: FormData) => {
   try {
-    const response = await axios.put(API.AUTH.updateProfile, formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    });
+    const response = await axios.put(API.AUTH.updateProfile, formData);
     return response.data;
   } catch (error: Error | any) {
     throw new Error(

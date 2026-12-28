@@ -99,25 +99,64 @@ export default async function HomePage() {
         }
 
         @media (max-width: 768px) {
-          .hp-sidebar-col { display: none; }
-          .hp-main-col { padding: 20px; }
+          .hp-root { height: 100dvh; }
+          .hp-sidebar-col {
+            position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+            flex: none; padding: 0;
+          }
+          .hp-sidebar-panel {
+            flex: none; height: auto; overflow: visible;
+            border: 0; border-top: 1px solid #E8E4DC; border-radius: 0;
+            box-shadow: 0 -6px 22px rgba(26,22,18,0.08);
+          }
+          .hp-sidebar-panel .sb-aside {
+            height: auto; flex-direction: row; align-items: center;
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+          }
+          .hp-sidebar-panel .sb-logo,
+          .hp-sidebar-panel .sb-section-label,
+          .hp-sidebar-panel .sb-divider { display: none; }
+          .hp-sidebar-panel .sb-nav {
+            flex-direction: row; align-items: center; justify-content: space-around;
+            gap: 0;
+          }
+          .hp-sidebar-panel .sb-link {
+            flex: 1; min-width: 0; flex-direction: column; justify-content: center;
+            gap: 4px; padding: 8px 3px; font-size: 10px;
+          }
+          .hp-sidebar-panel .sb-link.active::before {
+            left: 50%; top: 1px; transform: translateX(-50%);
+            width: 20px; height: 2px; border-radius: 2px;
+          }
+          .hp-sidebar-panel .sb-bottom { flex: 0 0 auto; }
+          .hp-sidebar-panel .sb-logout-btn {
+            width: 40px; height: 40px; justify-content: center; padding: 0;
+          }
+          .hp-sidebar-panel .sb-logout-btn span { display: none; }
+          .hp-main-col {
+            height: 100%; padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+          }
+          .hp-main-inner { overflow: visible; }
+          .hp-main-inner .hc-root { height: auto; min-height: 100%; }
+          .hp-main-inner .hc-feed { overflow: visible; }
         }
       `}</style>
 
-      <div className="hp-root">
+      <div className="hp-root mobile-role-shell">
         {/* Ambient blobs */}
         <div className="hp-blob hp-blob-1" />
         <div className="hp-blob hp-blob-2" />
 
         {/* Sidebar */}
-        <div className="hp-sidebar-col">
-          <div className="hp-sidebar-panel">
+        <div className="hp-sidebar-col mobile-role-sidebar-col">
+          <div className="hp-sidebar-panel mobile-role-sidebar-panel">
             <Sidebar />
           </div>
         </div>
 
         {/* Main feed */}
-        <div className="hp-main-col">
+        <div className="hp-main-col mobile-role-main">
           <div className="hp-main-inner">
             <HomeClient userData={userData} />
           </div>

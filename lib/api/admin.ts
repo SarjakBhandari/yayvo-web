@@ -90,9 +90,6 @@ export async function uploadConsumerPicture(id: string, file: File) {
   const { data } = await api.put(
     API.ADMIN.CONSUMER_PICTURE.replace(":id", id),
     fd,
-    {
-      headers: { "Content-Type": "multipart/form-data" },
-    },
   );
   return data;
 }
@@ -150,9 +147,6 @@ export async function uploadRetailerPicture(id: string, file: File) {
   const { data } = await api.put(
     API.ADMIN.RETAILER_PICTURE.replace(":id", id),
     fd,
-    {
-      headers: { "Content-Type": "multipart/form-data" },
-    },
   );
   return data;
 }

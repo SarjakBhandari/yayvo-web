@@ -4,6 +4,7 @@ import { ChangeEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { handleLogin } from "@/lib/actions/auth-actions";
 import { AuthResponse } from "@/app/types/auth";
+import { loginSchema } from "../_schema/login.schema";
 
 export const useLoginForm = () => {
   const [email, setEmail] = useState("");
@@ -16,8 +17,16 @@ export const useLoginForm = () => {
 
   const handleSubmit = async () => {
     setErrors({});
+    const parsed = loginSchema.safeParse({ email, password });
+    if (!parsed.success) {
+      setErrors(Object.fromEntries(
+        parsed.error.issues.map((issue) => [String(issue.path[0]), issue.message]),
+      ));
+      return false;
+    }
+
     try {
-      const res: AuthResponse = await handleLogin({ email, password });
+      const res: AuthResponse = await handleLogin(parsed.data);
 
       if (!res.success) {
         throw new Error(res.message || "Login Failed");

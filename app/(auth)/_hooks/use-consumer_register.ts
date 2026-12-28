@@ -16,6 +16,9 @@ export function useConsumerRegister(onSuccess?: (res: AuthResponse) => void) {
 
   const form = useForm<ConsumerData>({
     resolver: zodResolver(consumerSchema),
+    defaultValues: { gender: "Male" },
+    mode: "onBlur",
+    reValidateMode: "onChange",
   });
 
   const onSubmit = async (data: ConsumerData) => {

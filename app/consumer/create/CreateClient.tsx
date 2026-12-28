@@ -6,6 +6,7 @@ import SentimentPicker from "@/app/_components/SentimentPicker";
 import { createReviewClient, uploadReviewImageClient } from "@/lib/actions/review-actions";
 import { getConsumerByAuthId } from "@/lib/api/consumer";
 import { Upload, X, ArrowLeft, Loader2 } from "lucide-react";
+import { reviewFormSchema } from "../_schemas/review-form.schema";
 
 export default function CreateClient({ userData }: { userData: any | null }) {
   const router = useRouter();
@@ -18,6 +19,7 @@ export default function CreateClient({ userData }: { userData: any | null }) {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [titleError, setTitleError] = useState("");
   const [consumer, setConsumer] = useState<any | null>(null);
   const [dragOver, setDragOver] = useState(false);
 
@@ -57,17 +59,24 @@ export default function CreateClient({ userData }: { userData: any | null }) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    const parsedForm = reviewFormSchema.safeParse({
+      title,
+      description,
+      productName,
+      sentiments: selectedSentiments,
+    });
+    if (!parsedForm.success) {
+      setTitleError(parsedForm.error.issues[0]?.message ?? "Check the review fields");
+      return;
+    }
+    setTitleError("");
     const consumerId = consumer?.authId;
     if (!consumerId) { setError("Could not determine your consumer profile. Please re-login."); return; }
-    if (!title.trim()) { setError("Title is required."); return; }
 
     setSubmitting(true);
     try {
       const payload = {
-        title: title.trim(),
-        description: description.trim(),
-        sentiments: selectedSentiments,
-        productName: productName.trim(),
+        ...parsedForm.data,
         productImage: "",
         authorId: consumerId,
         authorLocation: consumer?.location ?? "",
@@ -334,19 +343,23 @@ export default function CreateClient({ userData }: { userData: any | null }) {
 
         <form className="cc-form" onSubmit={handleSubmit}>
           <div className="cc-field">
-            <label className="cc-label">Title *</label>
+            <label className="cc-label" htmlFor="review-title">Title *</label>
             <input
+              id="review-title"
               className="cc-input"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => { setTitle(e.target.value); setTitleError(""); }}
               placeholder="Short, descriptive title…"
               required
+              aria-invalid={Boolean(titleError)}
             />
+            {titleError && <span role="alert" className="cc-error">{titleError}</span>}
           </div>
 
           <div className="cc-field">
-            <label className="cc-label">Description</label>
+            <label className="cc-label" htmlFor="review-description">Description</label>
             <textarea
+              id="review-description"
               className="cc-textarea"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -355,8 +368,9 @@ export default function CreateClient({ userData }: { userData: any | null }) {
           </div>
 
           <div className="cc-field">
-            <label className="cc-label">Product Name</label>
+            <label className="cc-label" htmlFor="review-product-name">Product Name</label>
             <input
+              id="review-product-name"
               className="cc-input"
               value={productName}
               onChange={(e) => setProductName(e.target.value)}
@@ -388,7 +402,7 @@ export default function CreateClient({ userData }: { userData: any | null }) {
                 <input type="file" accept="image/*" onChange={handleFileChange} />
                 <div className="cc-dropzone-icon"><Upload size={20} /></div>
                 <div className="cc-dropzone-label">Drop an image here or click to browse</div>
-                <div className="cc-dropzone-sub">PNG, JPG, WEBP up to 10 MB</div>
+                <div className="cc-dropzone-sub">JPEG, PNG or WebP · images are compressed during upload</div>
               </div>
             )}
           </div>

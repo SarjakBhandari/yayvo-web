@@ -15,7 +15,7 @@ export default function RetailerRegisterForm() {
   const {
     register, handleSubmit,
     formState: { errors, isSubmitting },
-    setValue, onSubmit, errs,
+    onSubmit, errs,
   } = useRetailerRegister(() => {
     toast.success("Registration successful! Welcome to Yayvo.");
   });
@@ -215,10 +215,10 @@ export default function RetailerRegisterForm() {
                   {errors.username && <span className="rrf-err">{errors.username.message}</span>}
                 </div>
                 <div className="rrf-field">
-                  <label className="rrf-label">Phone</label>
+                  <label className="rrf-label">Phone *</label>
                   <div className="rrf-input-wrap">
                     <span className="rrf-input-icon"><Phone size={14} /></span>
-                    <input className={`rrf-input${errors.phoneNumber ? " error" : ""}`} type="text" placeholder="+977 9800000000" {...register("phoneNumber")} />
+                    <input className={`rrf-input${errors.phoneNumber ? " error" : ""}`} type="tel" placeholder="+977 9800000000" {...register("phoneNumber")} aria-invalid={Boolean(errors.phoneNumber)} />
                   </div>
                   {errors.phoneNumber && <span className="rrf-err">{errors.phoneNumber.message}</span>}
                 </div>
@@ -244,7 +244,6 @@ export default function RetailerRegisterForm() {
                       className={`rrf-date${errors.dateOfEstablishment ? " error" : ""}`}
                       type="date"
                       {...register("dateOfEstablishment")}
-                      onChange={(e) => setValue("dateOfEstablishment", e.target.value)}
                     />
                   </div>
                   {errors.dateOfEstablishment && <span className="rrf-err">{errors.dateOfEstablishment.message}</span>}

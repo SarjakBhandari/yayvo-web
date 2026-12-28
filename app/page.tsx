@@ -261,6 +261,160 @@ export default async function Page() {
           .hl-hero-h1 { font-size: 2.4rem; }
           .hl-features-grid { grid-template-columns: 1fr; }
         }
+
+        .hl-appbar-inner { max-width: 1280px; }
+        .hl-nav-link:focus-visible,
+        .hl-btn:focus-visible {
+          outline: 3px solid rgba(201,169,110,0.65);
+          outline-offset: 3px;
+        }
+        .hl-hero {
+          width: 100%; max-width: 1280px; min-height: 620px;
+          margin: 0 auto; padding: 70px 48px 78px;
+          display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+          gap: 48px; align-items: center; text-align: left;
+        }
+        .hl-hero-copy { position: relative; z-index: 2; max-width: 620px; }
+        .hl-hero-eyebrow {
+          background: rgba(250,250,248,0.78);
+          border-color: #E5DCCB; margin-bottom: 24px;
+        }
+        .hl-hero-h1 {
+          max-width: 650px; margin: 0 0 22px;
+          font-size: clamp(3.2rem, 6vw, 5.25rem);
+          line-height: 1.02; letter-spacing: -0.045em;
+        }
+        .hl-hero-p { max-width: 530px; margin: 0 0 12px; font-size: 18px; }
+        .hl-hero-sub { max-width: 510px; margin: 0; }
+        .hl-btn-group { justify-content: flex-start; margin-top: 32px; }
+        .hl-btn { min-height: 48px; }
+
+        .hl-showcase {
+          position: relative; isolation: isolate;
+          min-height: 440px; display: grid; place-items: center;
+        }
+        .hl-showcase-glow {
+          position: absolute; z-index: -1; inset: 5% 2%;
+          border-radius: 42% 58% 55% 45% / 46% 38% 62% 54%;
+          background:
+            radial-gradient(ellipse at 70% 25%, rgba(201,169,110,0.28), transparent 55%),
+            linear-gradient(145deg, rgba(255,255,255,0.74), rgba(232,220,199,0.56));
+          border: 1px solid rgba(255,255,255,0.8);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+        .hl-showcase-card {
+          width: min(390px, 88%); padding: 28px;
+          border: 1px solid rgba(232,228,220,0.9); border-radius: 26px;
+          background: rgba(250,250,248,0.94);
+          box-shadow: 0 28px 70px rgba(50,38,21,0.16);
+          transform: rotate(-2deg);
+        }
+        .hl-showcase-kicker {
+          display: flex; align-items: center; justify-content: space-between;
+          color: #9C8E7A; font-size: 10px; font-weight: 600;
+          letter-spacing: 0.13em; text-transform: uppercase;
+        }
+        .hl-showcase-index {
+          display: grid; place-items: center; width: 28px; height: 28px;
+          border-radius: 50%; background: #F0EBE1; color: #8B6B3D;
+          font-size: 11px; letter-spacing: 0;
+        }
+        .hl-showcase-title {
+          margin: 22px 0 10px; font-size: 31px; line-height: 1.1;
+          letter-spacing: -0.035em;
+        }
+        .hl-showcase-title em { color: #9A7541; font-weight: 400; }
+        .hl-showcase-copy { color: #7A6A52; font-size: 13px; line-height: 1.65; }
+        .hl-mood-list { display: grid; gap: 9px; margin-top: 22px; }
+        .hl-mood-item {
+          display: flex; align-items: center; gap: 11px;
+          padding: 11px 12px; border: 1px solid #EEE9DF;
+          border-radius: 12px; background: rgba(255,255,255,0.76);
+          color: #5A4C38; font-size: 12px; font-weight: 500;
+        }
+        .hl-mood-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+        .hl-mood-dot-calm { background: #9AB49A; }
+        .hl-mood-dot-curious { background: #C9A96E; }
+        .hl-mood-dot-bright { background: #D99976; }
+        .hl-showcase-foot {
+          display: flex; align-items: center; gap: 8px;
+          margin-top: 18px; padding-top: 15px; border-top: 1px solid #EEE9DF;
+          color: #9C8E7A; font-size: 11px;
+        }
+        .hl-showcase-foot-mark {
+          display: grid; place-items: center; width: 23px; height: 23px;
+          border-radius: 8px; background: #F0EBE1; color: #8B6B3D;
+        }
+        .hl-float-note {
+          position: absolute; display: flex; align-items: center; gap: 10px;
+          padding: 12px 15px; border: 1px solid rgba(232,228,220,0.92);
+          border-radius: 15px; background: rgba(250,250,248,0.95);
+          box-shadow: 0 12px 30px rgba(50,38,21,0.11);
+          color: #5A4C38; font-size: 11px; font-weight: 600;
+        }
+        .hl-float-note span {
+          display: grid; place-items: center; width: 28px; height: 28px;
+          border-radius: 9px; background: #F0EBE1; color: #8B6B3D;
+          font-size: 15px;
+        }
+        .hl-float-note-left { left: -4px; bottom: 42px; }
+        .hl-float-note-right { right: -4px; top: 42px; }
+        .hl-features-heading { max-width: 620px; margin: 0 auto 30px; text-align: center; }
+        .hl-features-heading h2 {
+          margin: 8px 0 10px; font-family: 'Playfair Display', serif;
+          color: #1A1612; font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+          letter-spacing: -0.035em; line-height: 1.12;
+        }
+        .hl-features-heading p { color: #7A6A52; font-size: 14px; line-height: 1.7; }
+        .hl-features-eyebrow {
+          color: #9C8E7A !important; font-size: 10px !important;
+          font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+        }
+        .hl-card { text-align: left; }
+        .hl-card-icon { margin-bottom: 4px; }
+
+        @media (max-width: 900px) {
+          .hl-hero {
+            min-height: auto; grid-template-columns: minmax(0, 1fr) minmax(300px, 0.88fr);
+            gap: 26px; padding: 58px 28px 68px;
+          }
+          .hl-hero-h1 { font-size: clamp(3rem, 6.4vw, 4.4rem); }
+          .hl-showcase { min-height: 400px; }
+          .hl-showcase-card { padding: 24px; }
+        }
+        @media (max-width: 700px) {
+          .hl-appbar-inner { height: 62px; padding: 0 20px; }
+          .hl-hero {
+            grid-template-columns: 1fr; gap: 20px;
+            padding: 54px 24px 48px;
+          }
+          .hl-hero-copy { max-width: 600px; margin: 0 auto; }
+          .hl-hero-h1 { font-size: clamp(3rem, 10vw, 4.5rem); }
+          .hl-hero-p { font-size: 16px; }
+          .hl-btn-group { flex-direction: row; align-items: stretch; }
+          .hl-btn { width: auto; max-width: none; flex: 1 1 170px; }
+          .hl-showcase { width: min(100%, 500px); min-height: 390px; margin: 0 auto; }
+          .hl-float-note-left { left: 0; bottom: 22px; }
+          .hl-float-note-right { right: 0; top: 22px; }
+          .hl-features { padding-top: 35px; }
+        }
+        @media (max-width: 480px) {
+          .hl-brand-name { display: inline; font-size: 19px; }
+          .hl-nav { gap: 0; }
+          .hl-nav-link { padding: 8px 12px; }
+          .hl-hero { padding: 42px 20px 34px; }
+          .hl-hero-eyebrow { margin-bottom: 20px; font-size: 9px; }
+          .hl-hero-h1 { font-size: clamp(2.8rem, 12vw, 3.5rem); }
+          .hl-btn-group { flex-direction: column; }
+          .hl-btn { width: 100%; }
+          .hl-showcase { min-height: 360px; }
+          .hl-showcase-card { width: 88%; padding: 21px; }
+          .hl-showcase-title { font-size: 27px; }
+          .hl-float-note { padding: 9px 11px; font-size: 10px; }
+          .hl-float-note-left { left: -2px; bottom: 13px; }
+          .hl-float-note-right { right: -2px; top: 13px; }
+          .hl-features { padding-right: 20px; padding-left: 20px; }
+        }
       `}</style>
 
       <div className="hl-root">
@@ -279,6 +433,7 @@ export default async function Page() {
               <span className="hl-brand-name">Yayvo</span>
             </a>
             <nav className="hl-nav">
+              <Link href="#why-yayvo" className="hl-nav-link">Why Yayvo</Link>
               <Link href="/login" className="hl-nav-link primary">Sign In</Link>
             </nav>
           </div>
@@ -286,43 +441,76 @@ export default async function Page() {
 
         {/* Hero */}
         <section className="hl-hero">
-          <div className="hl-hero-eyebrow">
-            <div className="hl-hero-eyebrow-dot" />
-            Sentiment-first product discovery
-          </div>
-          <h1 className="hl-hero-h1">
-            Products That <span>Feel Right</span>
-          </h1>
-          <p className="hl-hero-p">
-            Express how products make you feel — with stories, icons, and authentic sentiment.
-          </p>
-          <p className="hl-hero-sub">
-            Instead of star ratings, Yayvo highlights{" "}
-            <strong>sentiment-based reviews</strong> — showing how products truly make people feel.
-          </p>
+          <div className="hl-hero-copy">
+            <div className="hl-hero-eyebrow">
+              <div className="hl-hero-eyebrow-dot" />
+              Sentiment-first product discovery
+            </div>
+            <h1 className="hl-hero-h1">
+              Find what <span>feels right.</span>
+            </h1>
+            <p className="hl-hero-p">
+              Discover products through the feelings, stories, and everyday moments behind them.
+            </p>
+            <p className="hl-hero-sub">
+              Yayvo puts <strong>real sentiment</strong> ahead of star ratings, helping you find things that fit your life.
+            </p>
 
-          <div className="hl-btn-group">
-            <Link href="/register/consumer" className="hl-btn hl-btn-dark">
-              Start as Consumer
-            </Link>
-            <Link href="/register/retailer" className="hl-btn hl-btn-gold">
-              Start as Retailer
-            </Link>
-            <Link href="/login" className="hl-btn hl-btn-outline">
-              Already have an account?
-            </Link>
+            <div className="hl-btn-group">
+              <Link href="/register/consumer" className="hl-btn hl-btn-dark">
+                Explore as a consumer <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/register/retailer" className="hl-btn hl-btn-gold">
+                Join as a retailer
+              </Link>
+            </div>
+          </div>
+          <div className="hl-showcase" aria-hidden="true">
+            <div className="hl-showcase-glow" />
+            <div className="hl-float-note hl-float-note-right">
+              <span>✦</span>
+              Choose by feeling
+            </div>
+            <div className="hl-showcase-card">
+              <div className="hl-showcase-kicker">
+                <span>A little inspiration</span>
+                <span className="hl-showcase-index">01</span>
+              </div>
+              <h2 className="hl-showcase-title">What would feel good <em>today?</em></h2>
+              <p className="hl-showcase-copy">
+                Start with a feeling. Find thoughtful products and the stories people share about them.
+              </p>
+              <div className="hl-mood-list">
+                <div className="hl-mood-item"><span className="hl-mood-dot hl-mood-dot-calm" />A slower, calmer moment</div>
+                <div className="hl-mood-item"><span className="hl-mood-dot hl-mood-dot-curious" />Something new to explore</div>
+                <div className="hl-mood-item"><span className="hl-mood-dot hl-mood-dot-bright" />A small everyday delight</div>
+              </div>
+              <div className="hl-showcase-foot">
+                <span className="hl-showcase-foot-mark">Y</span>
+                More meaning in every find
+              </div>
+            </div>
+            <div className="hl-float-note hl-float-note-left">
+              <span>♡</span>
+              Stories over star scores
+            </div>
           </div>
         </section>
 
         {/* Divider */}
-        <div className="hl-divider">
+        <div className="hl-divider" id="why-yayvo">
           <div className="hl-divider-line" />
-          <span className="hl-divider-label">Why Yayvo</span>
+          <span className="hl-divider-label">A more human way to discover</span>
           <div className="hl-divider-line" />
         </div>
 
         {/* Features */}
         <section className="hl-features">
+          <div className="hl-features-heading">
+            <p className="hl-features-eyebrow">Discover with intention</p>
+            <h2>More than what a product does.</h2>
+            <p>Find the little details and honest feelings that make something right for you.</p>
+          </div>
           <div className="hl-features-grid">
             <div className="hl-card">
               <div className="hl-card-icon">🌊</div>
@@ -347,8 +535,6 @@ export default async function Page() {
           © {new Date().getFullYear()} Yayvo
           <span className="hl-footer-dot" />
           Lifestyle discovery through emotional design
-          <span className="hl-footer-dot" />
-          Web API coursework
         </footer>
       </div>
     </>

@@ -108,6 +108,13 @@ h1, h2, h3, h4, h5, h6 {
 p { color: var(--text-body); }
 a { color: var(--gold); }
 
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid rgba(201,169,110,0.7);
+  outline-offset: 3px;
+}
+
 /* ===========================
    Inputs
    =========================== */
@@ -714,5 +721,68 @@ textarea { resize: none; line-height: 1.65; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-role-shell[class] { height: 100dvh; }
+  .mobile-role-shell .mobile-role-sidebar-col {
+    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+    flex: none; padding: 0; display: flex;
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel {
+    flex: none; height: auto; overflow: visible;
+    border: 0; border-top: 1px solid var(--border); border-radius: 0;
+    box-shadow: 0 -6px 22px rgba(26,22,18,0.08);
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-aside,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-aside,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb {
+    height: auto; flex-direction: row; align-items: center;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-logo,
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-section-label,
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-divider,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-logo,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-section-label,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-divider,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-logo,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-section-label,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-divider { display: none; }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-nav,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-nav,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-nav {
+    flex-direction: row; align-items: center; justify-content: space-around;
+    gap: 0;
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-link,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-link,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-link {
+    flex: 1; min-width: 0; flex-direction: column; justify-content: center;
+    gap: 4px; padding: 8px 3px; font-size: 10px; text-align: center;
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-link.active::before,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-link.active::before,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-link.active::before {
+    left: 50%; top: 1px; transform: translateX(-50%);
+    width: 20px; height: 2px; border-radius: 2px;
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-bottom,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-aside > div:last-child,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb > div:last-child {
+    display: flex; flex: 0 0 auto; align-items: center;
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-logout-btn,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-logout-btn,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-logout {
+    width: 40px; height: 40px; justify-content: center; padding: 0;
+  }
+  .mobile-role-shell .mobile-role-sidebar-panel .sb-logout-btn span,
+  .mobile-role-shell .mobile-role-sidebar-panel .rsb-logout-btn span,
+  .mobile-role-shell .mobile-role-sidebar-panel .asb-logout span { display: none; }
+  .mobile-role-shell .mobile-role-main {
+    height: 100%; min-width: 0;
+    padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
   }
 }
