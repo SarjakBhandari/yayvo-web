@@ -1,16 +1,20 @@
 // src/lib/axios.ts
 import axios from "axios";
 import { getAuthToken } from "@/lib/cookie"; // adjust path if needed
-import { normalizeApiBaseUrl } from "@/lib/url";
+import { apiUrl } from "@/lib/url";
 
 const axiosInstance = axios.create({
-  baseURL: normalizeApiBaseUrl(),
   adapter: "fetch",
   withCredentials: true,
 });
 
 axiosInstance.interceptors.request.use(
   async (config) => {
+    if (config.url && !/^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(config.url)) {
+      config.url = apiUrl(config.url);
+    }
+    config.baseURL = undefined;
+
     try {
       // getAuthToken must be a client-safe function that returns the token string
       const token = await getAuthToken();
