@@ -428,7 +428,7 @@ export default async function Page() {
           <div className="hl-appbar-inner">
             <a href="/" className="hl-brand">
               <div className="hl-logo-mark">
-                <Image src="/images/logo.png" alt="Yayvo" width={24} height={24} priority style={{ objectFit: "contain" }} />
+                <Image src="/images/logo-96.webp" alt="Yayvo" width={24} height={24} priority unoptimized style={{ objectFit: "contain" }} />
               </div>
               <span className="hl-brand-name">Yayvo</span>
             </a>

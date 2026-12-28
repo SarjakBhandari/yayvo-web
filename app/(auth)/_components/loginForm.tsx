@@ -230,7 +230,7 @@ export default function LoginForm() {
           <div className="lf-left">
             <div className="lf-left-blob" />
             <div className="lf-logo-wrap">
-              <Image src="/images/logo.png" alt="Yayvo Logo" width={52} height={52} priority style={{ objectFit: "contain" }} />
+              <Image src="/images/logo-96.webp" alt="Yayvo Logo" width={52} height={52} priority unoptimized style={{ objectFit: "contain" }} />
             </div>
             <div className="lf-left-divider" />
             <div className="lf-left-title">Welcome back.</div>

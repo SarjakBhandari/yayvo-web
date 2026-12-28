@@ -140,7 +140,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <div className="al-appbar-inner">
             <Link href="/" className="al-appbar-left">
               <div className="al-logo-mark">
-                <Image src="/images/logo.png" alt="Yayvo" width={24} height={24} style={{ objectFit: "contain" }} />
+                <Image src="/images/logo-96.webp" alt="Yayvo" width={24} height={24} unoptimized style={{ objectFit: "contain" }} />
               </div>
               <span className="al-logo-text">Yayvo</span>
             </Link>
