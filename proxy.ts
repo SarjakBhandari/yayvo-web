@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readSessionUser } from "./lib/session";
 
-const publicPaths = ["/login", "/register/retailer", "/register/consumer"];
+const publicPaths = [
+  "/login",
+  "/register/retailer",
+  "/register/consumer",
+  "/forgot-password",
+  "/reset-password",
+];
 const adminPaths = ["/admin"];
 const consumerPaths = ["/consumer"];
 const retailerPaths = ["/retailer"];
@@ -69,5 +75,7 @@ export const config = {
     "/login",
     "/register/consumer",
     "/register/retailer",
+    "/forgot-password",
+    "/reset-password",
   ],
 };

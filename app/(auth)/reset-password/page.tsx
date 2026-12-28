@@ -1,13 +1,13 @@
 // app/(auth)/reset-password/page.tsx
 "use client";
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { handleResetPassword } from "@/lib/actions/auth-actions";
 import { Lock, Loader2, ArrowLeft, CheckCircle, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { passwordField } from "@/lib/validation";
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token") || "";
 
@@ -231,5 +231,13 @@ export default function ResetPasswordPage() {
         </div>
       </div>
     </>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={null}>
+      <ResetPasswordForm />
+    </Suspense>
   );
 }
