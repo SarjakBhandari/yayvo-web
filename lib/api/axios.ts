@@ -5,6 +5,7 @@ import { normalizeApiBaseUrl } from "@/lib/url";
 
 const axiosInstance = axios.create({
   baseURL: normalizeApiBaseUrl(),
+  adapter: "fetch",
   withCredentials: true,
 });
 
