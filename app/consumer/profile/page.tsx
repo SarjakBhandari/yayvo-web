@@ -2,10 +2,11 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import ProfilePanel from "../_components/profilePanel";
-import { getConsumerByAuthId } from "@/lib/api/consumer";
 import Sidebar from "../_components/sidebar";
 import ConsumerReviews from "../_components/reviews";
-import { getUserData } from "@/lib/cookie";
+import { getAuthToken, getUserData } from "@/lib/cookie";
+import { fetchBackend } from "@/lib/api/backend-fetch";
+import { API } from "@/lib/api/endpoints";
 
 export default async function ConsumerProfilePage() {
   const userData = await getUserData();
@@ -13,8 +14,20 @@ export default async function ConsumerProfilePage() {
 
   if (!authId) redirect("/login");
 
-  const resp = await getConsumerByAuthId(String(authId));
-  const consumer = resp?.data?.data ?? resp?.data;
+  const token = await getAuthToken();
+  const response = await fetchBackend(
+    API.Consumer.CONSUMER_BY_AUTH.replace(":authId", encodeURIComponent(String(authId))),
+    {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      cache: "no-store",
+    }
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to load consumer profile (${response.status}).`);
+  }
+
+  const profileResponse = await response.json();
+  const consumer = profileResponse?.data?.data ?? profileResponse?.data;
 
   if (!consumer) redirect("/login");
 
