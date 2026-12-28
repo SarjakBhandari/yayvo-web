@@ -73,7 +73,6 @@ export default function EditConsumer() {
   return (
     <AdminShell title="Edit Consumer" eyebrow="Consumers">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         .ec-back-btn {
           display: inline-flex; align-items: center; gap: 7px;

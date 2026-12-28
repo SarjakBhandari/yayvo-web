@@ -36,7 +36,6 @@ export default function SentimentPicker({ selected, onChange }: Props) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         .sp-grid {
           display: flex;

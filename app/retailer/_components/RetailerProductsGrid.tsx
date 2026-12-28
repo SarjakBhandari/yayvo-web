@@ -14,7 +14,6 @@ export default function RetailerProductsGrid({ initialProducts }: { initialProdu
     return (
       <>
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap');
           .rpg-empty {
             font-family: 'DM Sans', sans-serif;
             display: flex; flex-direction: column; align-items: center;

@@ -34,7 +34,6 @@ export default function ProfilePictureUploader({
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap');
         .ppu-wrap {
           position: relative; display: inline-block;
           cursor: pointer; font-family: 'DM Sans', sans-serif;

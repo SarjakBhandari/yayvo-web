@@ -75,7 +75,6 @@ export default function CreateUserForm({ initialType = "consumer" }: Props): JSX
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         .cuf-card {
           font-family: 'DM Sans', sans-serif;

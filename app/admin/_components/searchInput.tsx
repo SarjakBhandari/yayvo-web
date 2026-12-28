@@ -29,7 +29,6 @@ export default function SearchInput({
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
         .si-wrap {
           position: relative;
           display: inline-flex;

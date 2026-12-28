@@ -141,7 +141,6 @@ export default function ProfilePanel({ consumer, onEditProfile }: Props) {
       />
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         .pp-panel {
           font-family: 'DM Sans', sans-serif;

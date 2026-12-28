@@ -101,7 +101,6 @@ export default function CreateClient({ userData }: { userData: any | null }) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         .cc-root {
           font-family: 'DM Sans', sans-serif;

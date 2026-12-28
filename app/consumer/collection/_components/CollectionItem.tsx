@@ -18,7 +18,6 @@ export default function CollectionItem({ id, title, subtitle, image, isReview, o
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
         .ci-item {
           font-family: 'DM Sans', sans-serif;
           display: flex;

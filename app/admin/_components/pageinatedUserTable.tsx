@@ -57,7 +57,6 @@ export default function PaginatedUserTable({
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         .put-wrap {
           background: #FAFAF8;

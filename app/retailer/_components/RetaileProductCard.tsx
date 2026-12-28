@@ -116,7 +116,6 @@ export default function RetailerProductCard({ product, onDeleted, onUpdated }: P
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
         .rpc-card {
           font-family: 'DM Sans', sans-serif;
