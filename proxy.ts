@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getUserData, getAuthToken, clearAuthCookies } from "./lib/cookie";
+import { readSessionUser } from "./lib/session";
 
 const publicPaths = ["/login", "/register/retailer", "/register/consumer"];
 const adminPaths = ["/admin"];
@@ -9,8 +9,10 @@ const retailerPaths = ["/retailer"];
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  const token = await getAuthToken();
-  const user = token ? await getUserData() : null;
+  const token = req.cookies.get("auth_token")?.value;
+  const user = token
+    ? readSessionUser(req.cookies.get("user_data")?.value)
+    : null;
 
   const isPublicPath = publicPaths.some(path => pathname.startsWith(path));
   const isAdminPath = adminPaths.some(path => pathname.startsWith(path));
@@ -24,8 +26,10 @@ export async function proxy(req: NextRequest) {
 
   // Token/user mismatch → clear cookies and force login
   if ((token && !user) || (!token && user)) {
-    await clearAuthCookies();
-    return NextResponse.redirect(new URL("/login", req.url));
+    const response = NextResponse.redirect(new URL("/login", req.url));
+    response.cookies.delete("auth_token");
+    response.cookies.delete("user_data");
+    return response;
   }
 
   // Already logged in but on a public path → redirect to their dashboard
