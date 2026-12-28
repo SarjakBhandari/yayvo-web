@@ -4,8 +4,6 @@ import { API } from "./endpoints";
 import { ProductSchema, ProductListResponseSchema, Product } from "../../app/retailer/_schemas/product.schema";
 import { getAuthToken } from "../cookie";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5050";
-
 export type CreateProductPayload = {
   title: string;
   description?: string;

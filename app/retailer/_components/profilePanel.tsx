@@ -2,6 +2,7 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
 import { uploadRetailerLogo } from "@/lib/actions/retailer-actions";
+import { absoluteImageUrl } from "@/lib/url";
 import { Phone, Calendar, MapPin, Globe, User, Edit2, Loader2, Camera, Building2 } from "lucide-react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -25,9 +26,7 @@ type Props = {
 
 function resolveImg(src?: string | null): string | null {
   if (!src) return null;
-  if (src.startsWith("http://") || src.startsWith("https://")) return src;
-  const base = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5050").replace(/\/+$/, "");
-  return `${base}/${src.replace(/^\/+/, "")}`;
+  return absoluteImageUrl(src);
 }
 
 export default function RetailerProfilePanel({ retailer, onEditProfile }: Props) {
@@ -48,7 +47,6 @@ export default function RetailerProfilePanel({ retailer, onEditProfile }: Props)
     setSaving(true);
     try {
       const res = await uploadRetailerLogo(normalized.authId, file);
-      const base = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5050").replace(/\/+$/, "");
       const updatedUrl =
         (res as any)?.data?.profilePicture ??
         (res as any)?.profilePicture ??

@@ -4,6 +4,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import ProfilePictureUploader from "../../admin/_components/ProfilePictureUploader";
 import { uploadProfilePicture } from "../../../lib/actions/consumer-actions";
+import { absoluteImageUrl } from "@/lib/url";
 import { Phone, Calendar, User, MapPin, Globe, Loader2, Camera } from "lucide-react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -29,9 +30,7 @@ type Props = {
 
 function resolveProfileImage(src?: string | null): string | null {
   if (!src) return null;
-  if (src.startsWith("http://") || src.startsWith("https://")) return src;
-  const base = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5050").replace(/\/+$/, "");
-  return `${base}/${src.replace(/^\/+/, "")}`;
+  return absoluteImageUrl(src);
 }
 
 export default function ProfilePanel({ consumer, onEditProfile }: Props) {

@@ -8,6 +8,7 @@ import {
   Briefcase, Mail, AlertTriangle, X, Check,
 } from "lucide-react";
 import { toast } from "react-toastify";
+import { absoluteImageUrl } from "@/lib/url";
 
 type Props = {
   user: Record<string, any>;
@@ -24,8 +25,7 @@ export default function UserDetailCard({ user, onEdit, onDelete, onUploadPicture
   const role = user._role ?? user.role ?? "User";
   const initials = name.split(" ").filter(Boolean).slice(0, 2).map((n: string) => n[0].toUpperCase()).join("");
 
-  const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5050";
-  const avatarSrc = user.profilePicture ? `${BASE_URL}${user.profilePicture}` : null;
+  const avatarSrc = user.profilePicture ? absoluteImageUrl(user.profilePicture) : null;
 
   async function handleFileSelected(file: File) {
     const id = toast.loading("Uploading photo…");

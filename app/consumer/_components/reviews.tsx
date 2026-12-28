@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { getReviewsByAuthor, updateReview, deleteReview } from "@/lib/api/reviews";
+import { absoluteImageUrl } from "@/lib/url";
 import { Edit2, Trash2, X, FileText, Loader2, Save, AlertTriangle } from "lucide-react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -79,12 +80,9 @@ export default function ConsumerReviews({ authId }: { authId: string }) {
     }
   }
 
-  const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5050";
-
   function resolveImg(img: string | undefined) {
     if (!img) return null;
-    if (img.startsWith("http://") || img.startsWith("https://")) return img;
-    return `${BASE_URL}${img.startsWith("/") ? "" : "/"}${img}`;
+    return absoluteImageUrl(img);
   }
 
   return (

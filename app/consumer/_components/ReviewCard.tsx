@@ -9,14 +9,12 @@ import {
 } from "@/lib/actions/review-actions";
 import { getConsumerByAuthId, getConsumerById } from "@/lib/api/consumer";
 import { unsaveReview, saveReview } from "@/lib/api/collection";
+import { absoluteImageUrl } from "@/lib/url";
 
 type Props = {
   review: any;
   currentUserId: string | null;
 };
-
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5050";
 
 export default function ReviewCard({ review, currentUserId }: Props) {
   const reviewId = review?._id ?? review?.id ?? null;
@@ -42,8 +40,7 @@ export default function ReviewCard({ review, currentUserId }: Props) {
   const imageSrc = useMemo(() => {
     const img = review?.productImage ?? "";
     if (!img) return null;
-    if (img.startsWith("http://") || img.startsWith("https://")) return img;
-    return `${BASE_URL}${img.startsWith("/") ? "" : "/"}${img}`;
+    return absoluteImageUrl(img);
   }, [review?.productImage]);
 
   useEffect(() => { setLikesCount(initialLikes); }, [initialLikes, reviewId]);

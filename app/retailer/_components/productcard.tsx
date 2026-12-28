@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import type { Product } from "../../retailer/_schemas/product.schema";
 import { isLikedClient, likeClient, unlikeClient } from "../../../lib/actions/product-actions";
 import { saveProduct, unsaveProduct, fetchSavedProducts } from "@/lib/api/collection";
+import { absoluteImageUrl } from "@/lib/url";
 import { Heart, Bookmark, X } from "lucide-react";
 
 type Props = {
@@ -11,8 +12,6 @@ type Props = {
 };
 
 export default function ProductCard({ product, currentUserId }: Props) {
-  const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5050";
-
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState<number>(product.noOfLikes || 0);
   const [saved, setSaved] = useState(false);
@@ -53,8 +52,8 @@ export default function ProductCard({ product, currentUserId }: Props) {
     } catch (err) { console.error("Save toggle failed", err); }
   }
 
-  const imgSrc = product.image ? `${BASE_URL}${product.image}` : null;
-  const iconSrc = product.retailerIcon ? `${BASE_URL}${product.retailerIcon}` : null;
+  const imgSrc = product.image ? absoluteImageUrl(product.image) : null;
+  const iconSrc = product.retailerIcon ? absoluteImageUrl(product.retailerIcon) : null;
 
   return (
     <>

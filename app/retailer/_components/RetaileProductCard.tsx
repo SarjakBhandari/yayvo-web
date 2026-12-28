@@ -4,6 +4,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import type { Product } from "../_schemas/product.schema";
 import { CreateProductFormSchema } from "../_schemas/product.schema";
 import { deleteProductClient, serverUploadProductImage, updateProductClient } from "../../../lib/actions/product-actions";
+import { absoluteImageUrl } from "@/lib/url";
 import { toast } from "react-toastify";
 import { X, Edit2, Trash2, Camera, Loader2, Save, ShoppingBag } from "lucide-react";
 
@@ -20,8 +21,6 @@ const SENTIMENT_ICONS: Record<string, string> = {
 };
 
 export default function RetailerProductCard({ product, onDeleted, onUpdated }: Props) {
-  const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5050";
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [mode, setMode] = useState<"view" | "edit">("view");
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -51,9 +50,9 @@ export default function RetailerProductCard({ product, onDeleted, onUpdated }: P
 
   const imgSrc = imageFile
     ? previewUrl
-    : product.image ? `${BASE_URL}${product.image}` : null;
+    : product.image ? absoluteImageUrl(product.image) : null;
 
-  const iconSrc = product.retailerIcon ? `${BASE_URL}${product.retailerIcon}` : null;
+  const iconSrc = product.retailerIcon ? absoluteImageUrl(product.retailerIcon) : null;
 
   async function handleDelete() {
     setIsDeleting(true);

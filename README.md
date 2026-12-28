@@ -97,12 +97,8 @@ yayvo/
    npm install
    ```
 
-3. **Set up environment variables**
-   Create a `.env.local` file in the project root:
-   ```
-   NEXT_PUBLIC_API_BASE_URL=<your-api-endpoint>
-   # Add other required environment variables
-   ```
+3. **API endpoint**
+   The frontend API origin is hardcoded in `lib/url.ts`; no API URL environment variable is required.
 
 4. **Run the development server**
    ```bash
