@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "@/lib/url";
+import { fetchBackend } from "@/lib/api/backend-fetch";
 
 type RouteContext = {
   params: Promise<{ path: string[] }>;
@@ -9,10 +9,7 @@ export const dynamic = "force-dynamic";
 async function proxyApiRequest(request: Request, context: RouteContext) {
   const { path } = await context.params;
   const requestUrl = new URL(request.url);
-  const targetUrl = new URL(
-    `/api/${path.map(encodeURIComponent).join("/")}${requestUrl.search}`,
-    API_BASE_URL,
-  );
+  const targetPath = `/api/${path.map(encodeURIComponent).join("/")}${requestUrl.search}`;
   const headers = new Headers(request.headers);
   headers.delete("host");
   headers.delete("content-length");
@@ -30,7 +27,7 @@ async function proxyApiRequest(request: Request, context: RouteContext) {
     init.duplex = "half";
   }
 
-  return fetch(targetUrl, init);
+  return fetchBackend(targetPath, init);
 }
 
 export const GET = proxyApiRequest;

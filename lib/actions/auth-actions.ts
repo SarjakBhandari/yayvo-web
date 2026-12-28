@@ -1,12 +1,24 @@
 "use server";
 import { AuthResponse } from "@/app/types/auth";
 import { login, registerConsumer, registerRetailer, requestPasswordReset, resetPassword } from "../api/auth";
-import { setAuthToken, setUserData, clearAuthCookies } from "../cookie";
-import axios from "axios";
+import { getAuthToken, setAuthToken, setUserData, clearAuthCookies } from "../cookie";
+import { fetchBackend } from "../api/backend-fetch";
 import { API } from "../api/endpoints";
 
+function getResponseMessage(value: unknown) {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    "message" in value &&
+    typeof value.message === "string"
+  ) {
+    return value.message;
+  }
+  return undefined;
+}
+
 export const handleRegisterConsumer = async (
-  formData: any,
+  formData: unknown,
 ): Promise<AuthResponse> => {
   try {
     const res = await registerConsumer(formData);
@@ -18,6 +30,10 @@ export const handleRegisterConsumer = async (
         token: "",
         user: { id: "", email: "", role: "" },
       };
+    }
+
+    if (!res.token || !res.user) {
+      throw new Error("Registration response is missing token or user.");
     }
 
     return {
@@ -37,7 +53,7 @@ export const handleRegisterConsumer = async (
 };
 
 export const handleRegisterRetailer = async (
-  formData: any,
+  formData: unknown,
 ): Promise<AuthResponse> => {
   try {
     const res = await registerRetailer(formData);
@@ -50,6 +66,11 @@ export const handleRegisterRetailer = async (
         user: { id: "", email: "", role: "" },
       };
     }
+
+    if (!res.token || !res.user) {
+      throw new Error("Registration response is missing token or user.");
+    }
+
     return {
       success: true,
       token: res.token,
@@ -66,11 +87,15 @@ export const handleRegisterRetailer = async (
   }
 };
 
-export const handleLogin = async (formData: any): Promise<AuthResponse> => {
+export const handleLogin = async (formData: unknown): Promise<AuthResponse> => {
   try {
     const res = await login(formData);
 
     if (res.success) {
+      if (!res.token || !res.user) {
+        throw new Error("Login response is missing token or user.");
+      }
+
       await setAuthToken(res.token);
       await setUserData(res.user);
 
@@ -122,22 +147,37 @@ export const handleLogout = async (): Promise<AuthResponse> => {
 };
 
 export const updateProfile = async (formData: FormData) => {
-  try {
-    const response = await axios.put(API.AUTH.updateProfile, formData);
-    return response.data;
-  } catch (error: Error | any) {
+  const token = await getAuthToken();
+  const headers = new Headers();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+
+  const response = await fetchBackend(API.AUTH.updateProfile, {
+    method: "PUT",
+    headers,
+    body: formData,
+    cache: "no-store",
+  });
+  const responseData: unknown = await response.json();
+
+  if (!response.ok) {
     throw new Error(
-      error.response?.data?.message || error.message || "Update profile failed",
+      getResponseMessage(responseData) ||
+        `Request failed with status code ${response.status}`,
     );
   }
+
+  return responseData;
 };
 
 export const handleRequestPasswordReset = async (email: string) => {
   try {
     const res = await requestPasswordReset(email);
     return { success: true, message: res.message || "Reset link sent" };
-  } catch (err: any) {
-    return { success: false, message: err.message };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      message: err instanceof Error ? err.message : "Password reset request failed",
+    };
   }
 };
 export const handleResetPassword = async (
@@ -150,7 +190,10 @@ export const handleResetPassword = async (
       success: true,
       message: res.message || "Password reset successful",
     };
-  } catch (err: any) {
-    return { success: false, message: err.message };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      message: err instanceof Error ? err.message : "Password reset failed",
+    };
   }
 };

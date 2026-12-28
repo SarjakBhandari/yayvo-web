@@ -3,7 +3,19 @@
   "name": "yayvo-web",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-28",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat",
+    "nodejs_compat_populate_process_env"
+  ],
+  "vars": {
+    "CLOUDFLARE_WORKER": "true"
+  },
+  "services": [
+    {
+      "binding": "BACKEND_API",
+      "service": "yayvo-backend"
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

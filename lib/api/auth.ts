@@ -1,10 +1,40 @@
-// ACTUAL API CALLS
-
-import { apiUrl } from "@/lib/url";
+import type { AuthResponse } from "@/app/types/auth";
+import { fetchBackend } from "./backend-fetch";
 import { API } from "./endpoints";
 
+type AuthApiResponse = {
+  success?: boolean;
+  token?: string;
+  user?: AuthResponse["user"];
+  message?: string;
+};
+
+function isAuthApiResponse(value: unknown): value is AuthApiResponse {
+  if (typeof value !== "object" || value === null) return false;
+
+  const data = value as Record<string, unknown>;
+  const user = data.user;
+  const validUser =
+    user === undefined ||
+    (typeof user === "object" &&
+      user !== null &&
+      "id" in user &&
+      typeof user.id === "string" &&
+      "email" in user &&
+      typeof user.email === "string" &&
+      "role" in user &&
+      typeof user.role === "string");
+
+  return (
+    (data.success === undefined || typeof data.success === "boolean") &&
+    (data.token === undefined || typeof data.token === "string") &&
+    (data.message === undefined || typeof data.message === "string") &&
+    validUser
+  );
+}
+
 const postAuthRequest = async (endpoint: string, data: unknown) => {
-  const response = await fetch(apiUrl(endpoint), {
+  const response = await fetchBackend(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -12,20 +42,18 @@ const postAuthRequest = async (endpoint: string, data: unknown) => {
   });
 
   if (!response.headers.get("content-type")?.includes("application/json")) {
-    const requestTarget =
-      response.status === 404 ? ` at ${response.url}` : "";
-    throw new Error(
-      `Request failed with status code ${response.status}${requestTarget}`,
-    );
+    throw new Error(`Request failed with status code ${response.status}`);
   }
 
-  const responseData = await response.json();
+  const responseData: unknown = await response.json();
+  if (!isAuthApiResponse(responseData)) {
+    throw new Error("Unexpected response from authentication API.");
+  }
+
   if (!response.ok) {
-    const requestTarget =
-      response.status === 404 ? ` at ${response.url}` : "";
     throw new Error(
       responseData.message ||
-        `Request failed with status code ${response.status}${requestTarget}`,
+        `Request failed with status code ${response.status}`,
     );
   }
 
