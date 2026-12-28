@@ -12,13 +12,20 @@ const postAuthRequest = async (endpoint: string, data: unknown) => {
   });
 
   if (!response.headers.get("content-type")?.includes("application/json")) {
-    throw new Error(`Request failed with status code ${response.status}`);
+    const requestTarget =
+      response.status === 404 ? ` at ${response.url}` : "";
+    throw new Error(
+      `Request failed with status code ${response.status}${requestTarget}`,
+    );
   }
 
   const responseData = await response.json();
   if (!response.ok) {
+    const requestTarget =
+      response.status === 404 ? ` at ${response.url}` : "";
     throw new Error(
-      responseData.message || `Request failed with status code ${response.status}`,
+      responseData.message ||
+        `Request failed with status code ${response.status}${requestTarget}`,
     );
   }
 
