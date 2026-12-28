@@ -31,9 +31,12 @@ export default function ReviewCard({ review, currentUserId }: Props) {
   const [loadingLike, setLoadingLike] = useState(false);
   const [saved, setSaved] = useState<boolean>(false);
   const [saving, setSaving] = useState(false);
-  const [author, setAuthor] = useState<any | null>(null);
+  const [author, setAuthor] = useState<any | null>(() =>
+    review?.author && typeof review.author === "object" ? review.author : null
+  );
   const [authorLoading, setAuthorLoading] = useState(false);
   const [authorError, setAuthorError] = useState<string | null>(null);
+  const [authorLoaded, setAuthorLoaded] = useState(false);
   const [open, setOpen] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
 
@@ -58,34 +61,46 @@ export default function ReviewCard({ review, currentUserId }: Props) {
     return () => { mounted = false; };
   }, [currentUserId, reviewId]);
 
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      setAuthorLoading(true);
-      setAuthorError(null);
-      setAuthor(null);
-      const candidate = review?.authorId ?? review?.authorAuthId ?? review?.author?._id ?? null;
-      if (!candidate) { setAuthorError("No author id provided"); setAuthorLoading(false); return; }
+  function openReview() {
+    setOpen(true);
+    if (authorLoaded || authorLoading) return;
+
+    const candidate = review?.authorId ?? review?.authorAuthId ?? review?.author?._id ?? null;
+    if (!candidate) {
+      if (!author) setAuthorError("Author details are unavailable.");
+      setAuthorLoaded(true);
+      return;
+    }
+
+    setAuthorLoading(true);
+    setAuthorError(null);
+    void (async () => {
       try {
+        let consumerObj = null;
         try {
           const res = await getConsumerByAuthId(candidate);
-          const consumerObj = res?.data ?? res ?? null;
-          if (consumerObj) { if (mounted) setAuthor(consumerObj); setAuthorLoading(false); return; }
-        } catch (e) { console.debug("getConsumerByAuthId failed", e); }
-        try {
-          const res2 = await getConsumerById(candidate);
-          const consumerObj2 = res2?.data ?? res2 ?? null;
-          if (consumerObj2) { if (mounted) setAuthor(consumerObj2); setAuthorLoading(false); return; }
-        } catch (e) { console.debug("getConsumerById failed", e); }
-        if (review?.author && typeof review.author === "object") { if (mounted) setAuthor(review.author); setAuthorLoading(false); return; }
-        if (mounted) setAuthorError("Author not found");
-      } catch (err) {
-        console.error("fetch author error", err);
-        if (mounted) setAuthorError("Failed to load author");
-      } finally { if (mounted) setAuthorLoading(false); }
+          consumerObj = res?.data ?? res ?? null;
+        } catch (err) {
+          console.debug("getConsumerByAuthId failed", err);
+        }
+
+        if (!consumerObj) {
+          try {
+            const res = await getConsumerById(candidate);
+            consumerObj = res?.data ?? res ?? null;
+          } catch (err) {
+            console.debug("getConsumerById failed", err);
+          }
+        }
+
+        if (consumerObj) setAuthor(consumerObj);
+        else if (!author) setAuthorError("Could not load author details.");
+      } finally {
+        setAuthorLoading(false);
+        setAuthorLoaded(true);
+      }
     })();
-    return () => { mounted = false; };
-  }, [review?.authorId, review?.author]);
+  }
 
   async function handleToggleLike() {
     if (!currentUserId) { alert("Please log in to like reviews."); return; }
@@ -500,7 +515,7 @@ export default function ReviewCard({ review, currentUserId }: Props) {
         </div>
 
         {/* Image */}
-        <div className="rc-image-wrap" onClick={() => setOpen(true)}>
+        <div className="rc-image-wrap" onClick={openReview}>
           {imageSrc ? (
             <>
               <img
@@ -605,6 +620,8 @@ export default function ReviewCard({ review, currentUserId }: Props) {
                   <h4>Reviewed by</h4>
                   {authorLoading ? (
                     <div style={{ color: "#9C8E7A", fontSize: 13 }}>Loading author…</div>
+                  ) : authorError ? (
+                    <div role="status" style={{ color: "#9C8E7A", fontSize: 13 }}>{authorError}</div>
                   ) : (
                     <div className="rc-modal-author-card">
                       <div className="rc-modal-avatar">

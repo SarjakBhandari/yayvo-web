@@ -5,16 +5,16 @@ import ProfilePanel from "../_components/profilePanel";
 import { getConsumerByAuthId } from "@/lib/api/consumer";
 import Sidebar from "../_components/sidebar";
 import ConsumerReviews from "../_components/reviews";
-import { getCurrentUser } from "@/lib/actions/consumer-actions";
+import { getUserData } from "@/lib/cookie";
 
 export default async function ConsumerProfilePage() {
-  const userData = await getCurrentUser();
-  const authId = userData?.user.id ?? null;
+  const userData = await getUserData();
+  const authId = userData?.id ?? userData?.user?.id ?? null;
 
   if (!authId) redirect("/login");
 
-  const resp = await getConsumerByAuthId(authId as string);
-  const consumer = resp?.data;
+  const resp = await getConsumerByAuthId(String(authId));
+  const consumer = resp?.data?.data ?? resp?.data;
 
   if (!consumer) redirect("/login");
 
@@ -124,7 +124,7 @@ export default async function ConsumerProfilePage() {
           <div className="profile-inner">
             <ProfilePanel consumer={consumer} />
             <div className="profile-section-divider" />
-            <ConsumerReviews authId={consumer.authId} />
+            <ConsumerReviews authId={consumer.authId ?? String(authId)} />
           </div>
         </main>
       </div>

@@ -7,6 +7,7 @@
 
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { getConsumerByAuthId } from "@/lib/api/consumer";
 
 /* ---------------------------
    Global mocks for Next.js and other utilities
@@ -189,6 +190,20 @@ describe("Consumer integration (simple)", () => {
       await waitFor(() => {
         expect(screen.queryByText("Sample Review") || screen.queryByTestId("mock-review-card")).toBeTruthy();
       });
+    }
+  });
+
+  test("ReviewCard loads author details only when opened", async () => {
+    if (ReviewCard.name === "ReviewCard" || ReviewCard.length === undefined) {
+      const { container } = render(<ReviewCard review={sampleReview} currentUserId={null} />);
+
+      expect(getConsumerByAuthId).not.toHaveBeenCalled();
+      fireEvent.click(container.querySelector(".rc-image-wrap") as HTMLElement);
+
+      await waitFor(() => {
+        expect(getConsumerByAuthId).toHaveBeenCalledWith("auth123");
+      });
+      expect(await screen.findAllByText("Test User")).toHaveLength(2);
     }
   });
 
