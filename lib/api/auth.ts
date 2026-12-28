@@ -1,66 +1,45 @@
 // ACTUAL API CALLS
 
-import axios from "./axios";
+import { apiUrl } from "@/lib/url";
 import { API } from "./endpoints";
 
-export const registerConsumer = async (registerData: any) => {
-  try {
-    const response = await axios.post(API.AUTH.REGISTER_C, registerData);
-    return response.data;
-  } catch (err: Error | any) {
+const postAuthRequest = async (endpoint: string, data: unknown) => {
+  const response = await fetch(apiUrl(endpoint), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+    cache: "no-store",
+  });
+
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error(`Request failed with status code ${response.status}`);
+  }
+
+  const responseData = await response.json();
+  if (!response.ok) {
     throw new Error(
-      err.response?.data?.message || // backend error message
-        err.message || // general axios message
-        "Registration Failed", // fallback message
+      responseData.message || `Request failed with status code ${response.status}`,
     );
   }
+
+  return responseData;
 };
 
-export const registerRetailer = async (registerData: any) => {
-  try {
-    const response = await axios.post(API.AUTH.REGISTER_R, registerData);
-    return response.data;
-  } catch (err: Error | any) {
-    throw new Error(
-      err.response?.data?.message || err.message || "Registration Failed",
-    );
-  }
+export const registerConsumer = async (registerData: unknown) => {
+  return postAuthRequest(API.AUTH.REGISTER_C, registerData);
 };
 
-export const login = async (loginData: any) => {
-  try {
-    const response = await axios.post(API.AUTH.LOGIN, loginData);
-    return response.data;
-  } catch (err: Error | any) {
-    throw new Error(
-      err.response?.data?.message || // backend error message
-        err.message || // general axios message
-        "Login Failed", // fallback message
-    );
-  }
+export const registerRetailer = async (registerData: unknown) => {
+  return postAuthRequest(API.AUTH.REGISTER_R, registerData);
+};
+
+export const login = async (loginData: unknown) => {
+  return postAuthRequest(API.AUTH.LOGIN, loginData);
 };
 export const requestPasswordReset = async (email: string) => {
-  try {
-    const response = await axios.post(API.AUTH.REQUEST_PASSWORD_RESET, {
-      email,
-    });
-    return response.data;
-  } catch (err: any) {
-    throw new Error(
-      err.response?.data?.message ||
-        err.message ||
-        "Password reset request failed",
-    );
-  }
+  return postAuthRequest(API.AUTH.REQUEST_PASSWORD_RESET, { email });
 };
 export const resetPassword = async (token: string, newPassword: string) => {
-  try {
-    const url = API.AUTH.RESET_PASSWORD.replace(":token", token);
-    const response = await axios.post(url, { newPassword });
-    return response.data;
-  } catch (err: any) {
-    throw new Error(
-      err.response?.data?.message || err.message || "Password reset failed",
-    );
-  }
+  const url = API.AUTH.RESET_PASSWORD.replace(":token", token);
+  return postAuthRequest(url, { newPassword });
 };
