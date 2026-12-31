@@ -143,7 +143,9 @@ export default function ReviewCard({ review, currentUserId }: Props) {
   };
 
   const avatarUrl = getAvatarUrl();
-  const displayName = author?.fullName ?? author?.username ?? review?.authorName ?? "Unknown";
+  const displayName =
+    [author?.fullName, author?.username, review?.authorName, review?.author?.fullName, review?.author?.username]
+      .find((name) => typeof name === "string" && name.trim())?.trim() ?? "Member";
   const displayHandle = [
     author?.username ? `@${author.username}` : null,
     author?.country ?? review?.authorLocation,
