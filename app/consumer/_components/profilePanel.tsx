@@ -78,7 +78,10 @@ export default function ProfilePanel({ consumer, onEditProfile }: Props) {
         if (res && typeof res === "object" && (res as any)._id) {
           setProfilePicture(resolveProfileImage((res as any).profilePicture ?? null));
           toast.success("Profile picture updated!");
+          return;
         }
+
+        toast.error("Profile picture uploaded but the updated image was not returned.");
       } catch (err) {
         console.error("Upload failed", err);
         toast.error("Failed to upload profile picture.");
