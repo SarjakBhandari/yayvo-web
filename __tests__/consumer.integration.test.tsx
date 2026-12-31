@@ -207,6 +207,23 @@ describe("Consumer integration (simple)", () => {
     }
   });
 
+  test("ReviewCard displays author details included with the review", async () => {
+    const review = {
+      ...sampleReview,
+      author: {
+        fullName: "Review Author",
+        username: "review-author",
+        profilePicture: "/author.png",
+      },
+    };
+    render(<ReviewCard review={review} currentUserId={null} />);
+
+    expect(screen.getByText("Review Author")).toBeTruthy();
+    expect(screen.getByText("@review-author")).toBeTruthy();
+    expect(document.querySelector('img[alt="Review Author"]')).toBeTruthy();
+    expect(getConsumerByAuthId).not.toHaveBeenCalled();
+  });
+
   test("ProductsClient renders without crashing", async () => {
     if (ProductsClient.name === "ProductsClient" || ProductsClient.length === undefined) {
       const { container } = render(<ProductsClient initialProducts={[]} userId={null} />);

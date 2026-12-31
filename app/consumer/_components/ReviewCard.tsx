@@ -63,7 +63,7 @@ export default function ReviewCard({ review, currentUserId }: Props) {
 
   function openReview() {
     setOpen(true);
-    if (authorLoaded || authorLoading) return;
+    if (author || authorLoaded || authorLoading) return;
 
     const candidate = review?.authorId ?? review?.authorAuthId ?? review?.author?._id ?? null;
     if (!candidate) {
@@ -144,7 +144,10 @@ export default function ReviewCard({ review, currentUserId }: Props) {
 
   const avatarUrl = getAvatarUrl();
   const displayName = author?.fullName ?? author?.username ?? review?.authorName ?? "Unknown";
-  const displayHandle = author?.username ? `@${author.username}` : (review?.authorLocation ?? "");
+  const displayHandle = [
+    author?.username ? `@${author.username}` : null,
+    author?.country ?? review?.authorLocation,
+  ].filter(Boolean).join(" · ");
   const initials = displayName.split(" ").filter(Boolean).slice(0, 2).map((n: string) => n.charAt(0).toUpperCase()).join("");
   const dateStr = review?.createdAt ? new Date(review.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
 
